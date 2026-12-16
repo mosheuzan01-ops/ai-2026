@@ -1,0 +1,33 @@
+{
+ "name": "עולם ה־AI ב־2026",
+ "short_name": "AI 2026",
+ "lang": "he",
+ "dir": "rtl",
+ "description": "כל כלי ה־AI של 2026 במקום אחד, בעברית ובפשטות.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0B0B22",
+ "theme_color": "#0B0B22",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
