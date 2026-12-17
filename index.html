@@ -125,7 +125,7 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.1;letter-spacing
 .mapc small{color:var(--acc);font-weight:700;font-size:14px}
 
 /* tools */
-.search{position:relative;margin-bottom:12px}
+.search{position:relative;display:block;margin-bottom:12px}
 .search input{width:100%;height:50px;border-radius:15px;border:0;background:var(--fill);font:inherit;font-size:17px;color:var(--fg);padding:0 46px 0 46px;outline:none}
 .search input::placeholder{color:var(--faint)}
 .search input:focus{box-shadow:0 0 0 3px var(--acc)}
@@ -212,6 +212,139 @@ footer{margin-top:34px;text-align:center;color:var(--faint);font-size:14px;line-
 .tabs a:active svg{transform:scale(.88)}
 .tabs a[aria-current="true"]{color:var(--acc)}
 #tool[hidden],#home[hidden]{display:none}
+/* v3 additions */
+.row .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.row .tags:empty{display:none}
+.ft{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--fill);color:var(--mut)}
+.ft.yes{color:#2EAD74;background:rgba(46,173,116,.14)}
+[data-theme="dark"] .ft.yes{color:#7FE3B5;background:rgba(127,227,181,.12)}
+.ft.part{color:#B7791F;background:rgba(214,158,46,.14)}
+[data-theme="dark"] .ft.part{color:#FFD28A;background:rgba(255,210,138,.12)}
+.ft.dg{color:var(--acc);background:transparent;box-shadow:inset 0 0 0 1px var(--acc)}
+.star{font-style:normal;color:#F5B83D;margin-inline-start:6px;font-size:15px}
+.pill.yes{color:#2EAD74}[data-theme="dark"] .pill.yes{color:#7FE3B5}
+.pill.partial{color:#B7791F}[data-theme="dark"] .pill.partial{color:#FFD28A}
+.pill.paid{color:var(--mut)}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--fill);font-weight:700;font-size:15px;transition:transform .15s var(--ease)}
+.act:active{transform:scale(.95)}
+.act .s-on{display:none;color:#F5B83D}.act[aria-pressed="true"] .s-on{display:inline}.act[aria-pressed="true"] .s-off{display:none}
+.act .s-on,.act .s-off{font-size:18px;line-height:1}
+.deep{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border-radius:var(--r-lg);margin:0 0 12px;text-align:start;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 24%,transparent),color-mix(in srgb,var(--acc) 8%,transparent));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .15s var(--ease)}
+.deep:active{transform:scale(.98)}
+.deep .dic{width:42px;height:42px;border-radius:12px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;flex:none}
+.deep .dtx{flex:1;min-width:0}.deep b{display:block;font-size:17px}.deep small{color:var(--mut);font-size:14px}
+.freeline{font-size:15.5px;margin:0 6px 12px;color:var(--mut)}
+.freeline.yes::before{content:"● ";color:#2EAD74}.freeline.partial::before{content:"● ";color:#D69E2E}.freeline.paid::before{content:"● ";color:var(--faint)}
+.warn span{width:22px;height:22px;border-radius:50%;background:#D69E2E;color:#1a1200;font-weight:900;display:grid;place-items:center;flex:none;font-size:14px;margin-top:1px}
+/* sheet */
+body.locked{overflow:hidden}
+.sheet-wrap{position:fixed;inset:0;z-index:50}
+.sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:88dvh;overflow:auto;margin:0 auto;max-width:720px;border-radius:26px 26px 0 0;
+  background:var(--bg);border:1px solid var(--line);padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s var(--ease);box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+[data-theme="dark"] .sheet{background:#14163A}
+.sheet-wrap.on .sheet{transform:none}.sheet-wrap.on .sheet-dim{opacity:1}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px;background:var(--faint);opacity:.5}
+.sheet-x{position:absolute;inset-inline-end:12px;top:12px}
+.sh-h{display:flex;gap:12px;align-items:center;margin:10px 0 6px;padding-inline-end:52px}
+.sh-h b{display:block;font-size:21px;font-weight:900;line-height:1.2}.sh-h small{color:var(--mut);font-size:14px}
+.upd{display:flex;justify-content:space-between;color:var(--faint);font-size:13.5px;margin:6px 2px 12px}
+.sb{border-radius:16px;background:var(--fill);padding:14px 16px;margin-bottom:10px}
+.sb h3{font-size:13.5px;color:var(--acc);margin-bottom:4px}
+.sb p{font-size:16.5px;line-height:1.55}
+.sb ul{list-style:none;display:grid;gap:8px}
+.sb a{color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-size:15.5px;display:inline-block;min-height:24px}
+.tiny{font-size:13px;color:var(--faint);margin-top:8px}
+/* toast */
+.toast{position:fixed;inset-inline:0;margin:0 auto;bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 14px);width:max-content;max-width:90vw;z-index:60;
+  background:var(--fg);color:var(--bg);font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.25s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* inner pages */
+.ph{padding:14px 0 18px}
+.ph h1{font-size:clamp(36px,8vw,56px);margin-bottom:8px}
+.ph h1:focus{outline:none}
+.rk{border-radius:var(--r-xl);padding:18px;margin-bottom:12px}
+.rk h2{font-size:15px;font-weight:700;color:var(--acc);margin-bottom:10px}
+.rk ol{list-style:none;display:grid;gap:8px}
+.rk li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;background:var(--fill)}
+.rk li.first{background:color-mix(in srgb,#F5B83D 14%,transparent)}
+.rk .lt,.rk .ci{width:42px;height:42px}
+.rt b{display:block;font-size:17px;line-height:1.25}.rt small{color:var(--mut);font-size:14px}
+.medal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;background:var(--fill);color:var(--mut)}
+.medal.m1{background:linear-gradient(135deg,#FFD36E,#E7A93A);color:#2a1d00}
+.medal.m2{background:linear-gradient(135deg,#E9EDF5,#AEB6C6);color:#1e2330}
+.medal.m3{background:linear-gradient(135deg,#F0B98C,#C07A45);color:#2a1406}
+.rw{font-size:15.5px;margin-top:12px}.rn{font-size:15px;color:var(--mut);margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.meta a{font-size:13.5px;color:var(--acc);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.how{border-radius:var(--r-lg);padding:18px;margin-top:8px}
+.how h2{font-size:19px;margin-bottom:8px}.how p{font-size:16px;color:var(--mut);margin-top:6px}.how b{color:var(--fg)}
+.cta{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:var(--r-md);margin-top:12px;font-weight:700;color:var(--acc)}
+.empty .big-star{font-size:44px;color:#F5B83D;line-height:1;margin-bottom:8px}
+.empty .btn,.primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;font-size:16px;margin-top:14px;transition:transform .15s var(--ease)}
+.primary{width:100%;font-size:17px;min-height:54px}
+.primary:active,.empty .btn:active{transform:scale(.97)}
+.qf{border:0;border-radius:var(--r-lg);padding:16px;margin-bottom:12px}
+.qf legend{float:right;width:100%;display:flex;gap:10px;align-items:center;font-weight:900;font-size:18px;margin-bottom:12px}
+.qn{width:28px;height:28px;border-radius:9px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:14px;flex:none}
+.qo{clear:both;display:grid;gap:8px}
+@media(min-width:620px){.qo{grid-template-columns:1fr 1fr}}
+.qo label{display:block;cursor:pointer}
+.qo input{position:absolute;opacity:0;width:1px;height:1px}
+.qo span{display:flex;align-items:center;min-height:50px;padding:10px 16px;border-radius:14px;background:var(--fill);font-size:16px;border:2px solid transparent;transition:border-color .15s,background .15s}
+.qo input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
+.qo input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.qerr{color:#E5484D;font-weight:700;margin:0 6px 8px}
+.res{border-radius:var(--r-xl);padding:18px;margin-top:16px}
+.res .best{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--fill);margin:6px 0 12px}
+.res .best b{display:block;font-size:20px}.res .best span span{display:block;color:var(--mut);font-size:15px}
+.res .best>span:nth-child(2){flex:1}
+.res h3{font-size:14px;color:var(--faint);margin:6px 4px}
+.res .list{border-radius:16px;overflow:hidden;background:var(--fill)}
+.cmp-pick{border-radius:var(--r-lg);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cmp-pick label{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:700}
+.cmp-pick select{min-height:48px;border-radius:12px;border:0;background:var(--fill);color:var(--fg);font:inherit;font-size:16px;padding:0 12px}
+[data-theme="dark"] .cmp-pick select option{background:#14163A}
+.cmp{border-radius:var(--r-lg);padding:14px}
+.ch2,.cc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ch2 a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;background:var(--fill);text-align:center;min-height:44px}
+.ch2 b{font-size:17px}
+.cr{padding:12px 4px;border-top:1px solid var(--line)}
+.cr:first-of-type{margin-top:10px}
+.cr h3{font-size:13.5px;color:var(--faint);margin-bottom:6px;text-align:center}
+.cc p{font-size:15.5px;line-height:1.45}
+.tl{list-style:none;display:grid;gap:10px}
+.tl li{border-radius:var(--r-lg);padding:16px 18px;border-inline-start:4px solid var(--acc)}
+.tl time{font-size:13.5px;color:var(--acc);font-weight:700}
+.tl b{display:block;font-size:18px;margin:2px 0 4px;line-height:1.3}
+.tl p{color:var(--mut);font-size:16px}
+.nl{display:flex;gap:16px;margin-top:8px}
+.nl a{color:var(--acc);font-weight:700;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+.gl{border-radius:var(--r-lg);overflow:hidden}
+.gl details{border-bottom:1px solid var(--line)}
+.gl details:last-child{border-bottom:0}
+.gl summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:12px 18px;cursor:pointer;font-size:17px}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary .chev{transform:rotate(-45deg);transition:transform .2s}
+.gl details[open] summary .chev{transform:rotate(135deg)}
+.gl details p{padding:0 18px 16px;color:var(--mut);font-size:16.5px}
+.cmp-pick label{min-width:0}.cmp-pick select{width:100%;min-width:0}
+/* shortcuts */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.sc{grid-template-columns:repeat(3,1fr)}}
+.sc a{border-radius:var(--r-lg);padding:16px;min-height:104px;display:flex;flex-direction:column;gap:8px;transition:transform .15s var(--ease)}
+.sc a:active{transform:scale(.97)}
+.sc .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.sc .si svg{width:22px;height:22px}
+.sc b{font-size:17px;line-height:1.2}.sc small{color:var(--mut);font-size:14px;line-height:1.35}
+.sc a.hero-sc{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:84px;background:linear-gradient(135deg,color-mix(in srgb,#F5B83D 20%,var(--surf)),var(--surf))}
+.sc a.hero-sc .si{width:50px;height:50px;border-radius:14px}
+.sc a.hero-sc span.t{flex:1}
+@media(min-width:760px){.sc a.hero-sc{grid-column:span 3}}
+
+@media(max-width:359px){.sc{grid-template-columns:1fr}.sc a{min-height:auto}.cmp-pick{grid-template-columns:1fr}.wrap{padding:0 16px}.seg,.rail{margin-inline:-16px;padding-inline:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -246,6 +379,18 @@ footer{margin-top:34px;text-align:center;color:var(--faint);font-size:14px;line-
       <div class="rail" id="rail"></div>
     </section>
 
+
+    <section class="sec" id="shortcuts">
+      <div class="sh"><div><h2>כלים שימושיים</h2><p class="sub">דירוג, המלצה אישית, השוואה ועוד. הכל עובד גם בלי אינטרנט.</p></div></div>
+      <div class="sc">
+        <a class="glass hero-sc" href="#/rank"><span class="si" style="background:linear-gradient(135deg,#F0B53A,#D98A1F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="t"><b>מי הכי טוב במה?</b><br><small>מקום ראשון בקוד, תמונות, וידאו וכתיבה, לפי דירוגים עצמאיים</small></span><span class="chev"></span></a>
+        <a class="glass" href="#/quiz"><span class="si c-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><b>מה מתאים לי?</b><small>3 שאלות ותקבל המלצה</small></a>
+        <a class="glass" href="#/compare"><span class="si c-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg></span><b>השוואה</b><small>שני כלים זה מול זה</small></a>
+        <a class="glass" href="#/news"><span class="si c-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg></span><b>מה חדש</b><small>השינויים של דצמבר</small></a>
+        <a class="glass" href="#/glossary"><span class="si c-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg></span><b>מילון מונחים</b><small>סוכן, מודל, מכסה...</small></a>
+      </div>
+    </section>
+
     <section class="sec" id="tools">
       <div class="sh"><div><h2>כל הכלים</h2><p class="sub">לחיצה על כלי פותחת: מה הוא עושה, מה מיוחד בו ולמי הוא מתאים.</p></div></div>
       <label class="search" id="searchbox">
@@ -263,12 +408,12 @@ footer{margin-top:34px;text-align:center;color:var(--faint);font-size:14px;line-
       <div class="map">
         <button class="mapc glass" type="button" data-go="chat"><span class="ci c-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></span><span><b>צ'אטבוט</b><p>אתה שואל, הוא עונה. אתה כותב, הוא כותב חזרה.</p><small>ChatGPT, Claude, Gemini, Grok, Meta AI</small></span></button>
         <button class="mapc glass" type="button" data-go="code"><span class="ci c-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/></svg></span><span><b>כלי קוד</b><p>נכנס לקבצים, קורא את הפרויקט, כותב קוד, מתקן באגים ומריץ בדיקות.</p><small>Claude Code, Cursor, Lovable</small></span></button>
-        <button class="mapc glass" type="button" data-go="agent"><span class="ci c-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>סוכן אישי</b><p>לא מחכה לשאלה. יש לו מחשב בענן, זיכרון וגישה למייל וליומן, והוא מבצע משימות.</p><small>Muse, Claude Duet, Dots, Gemini Spark, Instinct</small></span></button>
+        <button class="mapc glass" type="button" data-go="agent"><span class="ci c-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>סוכן אישי</b><p>לא מחכה לשאלה. יש לו מחשב בענן, זיכרון וגישה למייל וליומן, והוא מבצע משימות.</p><small>Muse, Claude Duet, Dots, Gemini Tasks, Instinct</small></span></button>
       </div>
     </section>
 
     <section class="sec" id="wave">
-      <div class="sh"><div><h2>הגל החדש: סוכן אישי לכולם</h2><p class="sub">ב־<bdi>2026</bdi> כל החברות הגדולות השיקו סוכן אישי כמעט באותו זמן: Muse של Meta, Dots של OpenAI, Gemini Spark של גוגל ו־Autopilot של מיקרוסופט.</p></div></div>
+      <div class="sh"><div><h2>הגל החדש: סוכן אישי לכולם</h2><p class="sub">ב־<bdi>2026</bdi> כל החברות הגדולות השיקו סוכן אישי כמעט באותו זמן: Muse של Meta, Dots של OpenAI, Gemini Tasks (לשעבר Spark) של גוגל ו־Autopilot של מיקרוסופט.</p></div></div>
       <div class="wave glass"><ul>
         <li>הרעיון המשותף: לסוכן יש מחשב משלו, זהות משלו וזיכרון, והוא ממשיך לעבוד גם כשסגרת את האפליקציה.</li>
         <li>סוכן טוב בודק מייל ויומן, מכין בריף בוקר, מסכם פגישות ומכין טיוטות.</li>
@@ -308,61 +453,89 @@ footer{margin-top:34px;text-align:center;color:var(--faint);font-size:14px;line-
         <div class="big">צ'אט <em>עונה</em>.<br>קוד <em>בונה</em>.<br>סוכן <em>עושה</em>.</div>
         <p>השאלה כבר לא איזה <bdi>AI</bdi> הכי חכם, אלא על איזה <bdi>AI</bdi> אתה סומך שיעשה בשבילך, ומה אתה מוכן לתת לו לעשות לבד.</p>
       </div>
-      <footer>סיכום אישי לפי מידע מדצמבר <bdi>2026</bdi>. כלים, שמות וזמינות משתנים מהר.<br>הלוגואים שייכים לבעליהם ומוצגים רק לזיהוי הכלי.</footer>
+      <footer>סיכום אישי לפי מידע מדצמבר <bdi>2026</bdi>. נבדק אחרון: <bdi>17.12.2026</bdi>. כלים, שמות וזמינות משתנים מהר.<br>הלוגואים שייכים לבעליהם ומוצגים רק לזיהוי הכלי.</footer>
     </section>
   </div>
 </main>
 
 <main id="tool" hidden>
   <div class="wrap tool-wrap">
-    <button class="back" type="button" id="backbtn"><span class="chev"></span>כל הכלים</button>
+    <button class="back" type="button" id="backbtn"><span class="chev"></span><span id="backlabel">חזרה</span></button>
     <div id="toolbody"></div>
   </div>
 </main>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-dim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="iconbtn sheet-x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="sheetbody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tabs" aria-label="ניווט ראשי">
   <div class="in">
     <a href="#top" data-tab="top" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>בית</a>
     <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>כלים</a>
-    <a href="#choose" data-tab="choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>איך בוחרים</a>
-    <a href="#rules" data-tab="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg>כללים</a>
+    <a href="#/rank" data-tab="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>מי הכי טוב</a>
+    <a href="#/saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>שמורים</a>
   </div>
 </nav>
 
 <script>
 const IC={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>',code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/></svg>',agent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',research:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',small:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
 const LOGO={"anthropic": {"hex": "191919", "path": "M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"}, "claude": {"hex": "D97757", "path": "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"}, "cursor": {"hex": "000000", "path": "M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"}, "deepseek": {"hex": "5786FE", "path": "M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"}, "google": {"hex": "4285F4", "path": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"}, "googlegemini": {"hex": "8E75B2", "path": "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"}, "meta": {"hex": "0467DF", "path": "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"}, "mistralai": {"hex": "FA520F", "path": "M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"}, "notebooklm": {"hex": "000000", "path": "M11.999 3.201C5.372 3.201 0 8.528 0 15.101V20.8h2.212v-.568c0-2.666 2.178-4.827 4.866-4.827 2.688 0 4.866 2.16 4.866 4.827v.568h2.212v-.568c0-3.877-3.17-7.019-7.078-7.019A7.075 7.075 0 0 0 2.992 14.5a7.355 7.355 0 0 1 6.568-4.016c4.057 0 7.347 3.264 7.347 7.287V20.8h2.212V17.77c0-5.235-4.28-9.481-9.56-9.481a9.563 9.563 0 0 0-6.217 2.28A9.795 9.795 0 0 1 12 5.393c5.406 0 9.788 4.346 9.788 9.707V20.8H24V15.1c-.001-6.573-5.373-11.9-12.001-11.9Z"}, "perplexity": {"hex": "1FB8CD", "path": "M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"}};
-const CATS=[["all","הכל"],["chat","צ'אט"],["code","קוד"],["agent","סוכן"],["research","מחקר"],["small","הקטנים הגדולים"]];
+const CATS=[["all","הכל"],["free","יש חינם"],["chat","צ'אט"],["code","קוד"],["agent","סוכן"],["research","מחקר"],["small","הקטנים הגדולים"]];
 const CN=Object.fromEntries(CATS);
-const T=[{"id": "claude", "cat": "chat", "name": "Claude", "line": "כתיבה, ניתוח ומסמכים ארוכים", "what": "הצ'אט של Anthropic. ידוע בדיוק, בכתיבה נקייה וביכולת לעבוד עם מסמכים ארוכים מאוד.", "special": ["Haiku: הכי מהיר והכי זול, למשימות קטנות", "Sonnet: האיזון היומיומי, חכם ומהיר", "Opus: הכי חכם לחשיבה עמוקה, קוד מסובך וניתוח ארוך", "Fable: הכי חזק במשפחה, למשימות הכי ארוכות וקריטיות", "על אותם מודלים יש גם Claude Code לקוד ו־Claude Duet לסוכן עבודה"], "who": "למי שכותב הרבה, עובד עם מסמכים ורוצה תשובות מדויקות.", "company": "Anthropic", "logo": "claude"}, {"id": "claude-code", "cat": "code", "name": "Claude Code", "line": "קלוד למתכנתים, בתוך הפרויקט", "what": "כלי סוכני שקורא את הקבצים שלך, מריץ פקודות, עורך קוד ומבין את כל הפרויקט.", "special": ["לא צ'אט: בצ'אט מקבלים קוד ומעתיקים, כאן נותנים משימה והוא מבצע אותה", "אותם מודלים כמו Claude, ממשק אחר: אחד מדבר איתך, השני עובד בתוך המחשב"], "who": "למי שכותב קוד ורוצה עזרה בתוך הפרויקט עצמו.", "company": "Anthropic", "logo": "claude"}, {"id": "claude-duet", "cat": "agent", "name": "Claude Duet", "line": "סוכן עבודה שבודק מייל ויומן לבד", "what": "אפליקציה נפרדת שבודקת לבד את הכלים המחוברים, כמו מייל ויומן, מכינה בריף בוקר, מציעה פעולות וממשיכה לעבוד גם כשאתה מתרחק.", "special": ["מבקש אישור לפני שליחת הודעות, תשלומים או חתימה על מסמכים", "בנוי על Opus 5.5", "זמין ב־iOS, אנדרואיד, מק ובווב, אחרי שיצא מתצוגה מקדימה"], "who": "לאנשי מקצוע ועסקים קטנים שרוצים עוזר שינהל את יום העבודה.", "company": "Anthropic", "logo": "claude"}, {"id": "chatgpt", "cat": "chat", "name": "ChatGPT", "line": "הכי מוכר, הכי הרבה כלים", "what": "הצ'אט של OpenAI ואחד הכלים הכי פופולריים בעולם: טקסט, תמונות, קול, קבצים וזיכרון במקום אחד.", "special": ["המשפחה הנוכחית היא GPT-6", "Codex הוא כלי הקוד של OpenAI", "Dots הוא הסוכן שתמיד דלוק"], "who": "למי שרוצה להתחיל הכי בקלות ולקבל הכי הרבה אפשרויות.", "company": "OpenAI"}, {"id": "dots", "cat": "agent", "name": "Dots", "line": "הסוכן של ChatGPT שתמיד דלוק", "what": "סוכנים שתמיד דלוקים בתוך ChatGPT, לומדים מה חשוב לך וממשיכים פרויקטים בין שיחות.", "special": ["לכל dot יש מחשב ענן משלו", "עובד גם בתוך Slack ו־Teams", "מבקש אישור לפני פעולות"], "who": "למי שכבר עובד ב־ChatGPT ורוצה עובד שממשיך לבד.", "company": "OpenAI"}, {"id": "gemini", "cat": "chat", "name": "Gemini", "line": "ה־AI שחי בתוך גוגל", "what": "ה־AI של Google. היתרון הכי גדול שלו הוא שהוא כבר מחובר ל־Gmail, Drive, Docs, YouTube ומפות.", "special": ["הכי מהיר לסכם מיילים, מסמכים ופגישות", "Gemini Spark הוא הסוכן של גוגל", "NotebookLM הוא כלי המחקר מהמסמכים שלך"], "who": "למי שהחיים שלו בגוגל. מחוץ לגוגל הוא פחות ייחודי.", "company": "Google", "logo": "googlegemini"}, {"id": "gemini-spark", "cat": "agent", "name": "Gemini Spark", "line": "הסוכן של גוגל, עובד מסביב לשעון", "what": "סוכן שרץ כל הזמן על מחשב ענן של גוגל, בתוך Gemini, ומנהל משימות בתוך עולם גוגל: מייל, יומן, קניות ושיחות לבתי עסק.", "special": ["היום נקרא גם Gemini Tasks", "בממשק יש מתג: Chat עונה, Task מבצע", "מחובר עמוק ל־Gmail, Calendar ו־Drive"], "who": "למי שרוצה סוכן שעובד בתוך האקוסיסטם של גוגל.", "company": "Google", "logo": "googlegemini"}, {"id": "notebooklm", "cat": "research", "name": "NotebookLM", "line": "מחקר רק מהמסמכים שלך", "what": "אתה מעלה מסמכים, והוא עונה רק מהם, עם מקורות.", "special": ["מעולה ללמידה, לתחקיר ולעבודה עם חומר שלך", "היום נקרא גם Gemini Notebook"], "who": "לסטודנטים ולמי שחוקר חומר משלו.", "company": "Google", "logo": "notebooklm"}, {"id": "grok", "cat": "chat", "name": "Grok", "line": "זמן אמת מ־X, סגנון ישיר", "what": "הצ'אט של xAI, חי בתוך X. מקבל מידע בזמן אמת: חדשות, טרנדים ודיונים לפני שהם מגיעים לחדשות הרגילות.", "special": ["Grok 4.7: הדגם החזק כרגע, לקוד, סוכנים ועבודת ידע", "Grok 4 Heavy: כמה סוכנים שחושבים ביחד על השאלות הכי קשות", "Grok Code ו־Grok Build: כלי קוד למתכנתים", "Grok Bot: סוכן רקע עם מחשב משלו"], "who": "למי שרוצה חדשות וטרנדים בזמן אמת.", "note": "פוסטים ב־X הם לא בהכרח מידע נכון. כדאי לבדוק מקור.", "company": "xAI"}, {"id": "muse", "cat": "agent", "name": "Muse", "line": "הסוכן של Meta למשימות יומיומיות", "what": "Muse הוא הסוכן: שולח מייל, מזמין, ממלא טפסים, משווה מחירים ומנהל סידורים. הוא רץ על מחשב וירטואלי פרטי משלו.", "special": ["Muse Spark זה המוח: המודל החדש של Meta", "Muse זה הסוכן שעושה משימות", "Meta AI זה הצ'אט שבתוך וואטסאפ, אינסטגרם, פייסבוק ומסנג'ר", "מבקש אישור לפני כסף"], "who": "למי שרוצה עזרה בסידורים של היום־יום, איפה שהוא כבר נמצא.", "note": "הוא חדש, והזמינות משתנה לפי מדינה.", "company": "Meta", "logo": "meta"}, {"id": "instinct", "cat": "agent", "name": "Instinct", "line": "סוכן שמדברים איתו בהודעות", "what": "סוכן אישי בלי אפליקציה ללמוד: שולחים לו הודעה, והוא קורא מיילים, מזמין, קונה, מבטל מנויים, בודק טיסות ושולח מיילים.", "special": ["כמו לשלוח הודעה לחבר: תזמין לי, תבדוק לי, תבטל לי", "מ־14 בדצמבר 2026 כבר לא עובד בוואטסאפ בישראל", "ממשיך בטלגרם, בסיגנל ובאפליקציה שלו, והזיכרון והמשימות עוברים איתך"], "who": "למי שרוצה עוזר אישי בלי ללמוד אפליקציה חדשה.", "note": "סוכן כזה רואה הרבה מידע שלך. כדאי לבדוק הרשאות."}, {"id": "perplexity", "cat": "research", "name": "Perplexity", "line": "תשובה עם מקורות לבדיקה", "what": "מנוע תשובות: אתה שואל ומקבל תשובה עם לינקים, כדי לבדוק מאיפה המידע הגיע.", "special": ["יש לו דפדפן משלו, Comet, שיכול לבצע משימות", "קישור הוא לא הוכחה: תמיד לפתוח את המקור"], "who": "למחקר מהיר שבו חייבים לדעת מאיפה המידע הגיע.", "logo": "perplexity"}, {"id": "deepseek", "cat": "research", "name": "DeepSeek", "line": "חזק במתמטיקה וקוד, וזול", "what": "מודל סיני חזק מאוד במתמטיקה ובקוד, וזול מאוד ביחס לביצועים.", "special": ["הפתיע את כולם ביחס עלות־תועלת"], "who": "למי שרוצה כוח חישוב בלי לשלם הרבה.", "logo": "deepseek"}, {"id": "mistral", "cat": "research", "name": "Mistral", "line": "אירופאי, עם דגש על פרטיות", "what": "AI אירופאי שטוב למחקר עמוק, מסמכים, מיילים ויומן, עם תשובות מצוטטות.", "special": ["היום נקרא Vibe, לשעבר Le Chat", "דגש על פרטיות"], "who": "למי שחשוב לו שהמידע יישאר באירופה.", "logo": "mistralai"}, {"id": "copilot", "cat": "chat", "name": "Copilot", "line": "עוזר בתוך Word, Excel ו־Teams", "what": "ה־AI של מיקרוסופט שחי בתוך Word, Excel, Outlook ו־Teams: מסכם מיילים, מכין מצגות ומוצא מסמכים.", "special": ["Autopilot הוא הסוכן של מיקרוסופט שתמיד דלוק", "הכי טוב למי שהעבודה שלו במיקרוסופט"], "who": "למי שהקבצים, המיילים והפגישות שלו בסביבת מיקרוסופט.", "company": "Microsoft"}, {"id": "cursor", "cat": "code", "name": "Cursor", "line": "עורך קוד עם AI בפנים", "what": "עורך קוד שבנוי על VS Code, וה־AI מובנה בתוכו ולא כתוסף.", "special": ["מכיר את כל הקוד שלך, אז התשובות מבוססות על הפרויקט האמיתי"], "who": "למתכנתים שרוצים AI בתוך העורך.", "logo": "cursor"}, {"id": "lovable", "cat": "code", "name": "Lovable", "line": "כותבים משפט, מקבלים אתר", "what": "אתה כותב במשפט מה אתה רוצה, ומקבל אתר או אפליקציה עובדת.", "special": ["הכי טוב לאב טיפוס מהיר, לדף נחיתה או לכלי קטן", "אב טיפוס הוא לא מוצר: לפני שימוש אמיתי בודקים אבטחה ופרטיות"], "who": "למי שרוצה לבנות בלי לדעת לתכנת."}, {"id": "hark", "cat": "small", "name": "Hark", "line": "סוכן שלוחץ באתרים כמוך", "what": "נכנס לאתרים ולוחץ כמוך: ממלא טפסים, מזמין ומנהל אדמין, בדפדפן ענן.", "special": ["טוב למשימות שדורשות ללחוץ באתר אמיתי"], "who": "למי שיש לו הרבה טפסים וסידורים באתרים."}, {"id": "fo", "cat": "small", "name": "Fo", "line": "סוכן צעיר ומהיר בהודעות", "what": "סוכן צעיר ומהיר, הושק בספטמבר 2026, למשימות יומיומיות בהודעות.", "special": ["עובד בהודעות, בלי ממשק חדש"], "who": "למי שרוצה לנסות סוכן חדש למשימות קטנות."}, {"id": "poke", "cat": "small", "name": "Poke", "line": "תזכורות וסידורים בהודעה", "what": "סוכן בהודעות, טוב לתזכורות, משימות קטנות וסידורים מהירים.", "special": ["חינמי להתחלה, ויש גם Poke Pro בתשלום"], "who": "למי שרוצה עזרה קטנה ומהירה ביום־יום."}, {"id": "manus-cue", "cat": "small", "name": "Manus Cue", "line": "עובד שעות לבד ומחזיר עבודה גמורה", "what": "סוכן כללי שמקבל משימה גדולה, מחלק אותה לחלקים, מבצע בענן ומודיע כשהוא גומר.", "special": ["לא רק תשובה: מצגת, אתר או דוח מחקר", "אחד הסוכנים הראשונים שהוכיחו שסוכן יכול לתכנן ולבצע משימות ארוכות לבד"], "who": "למי שרוצה לקבל בחזרה עבודה גמורה."}, {"id": "openclaw", "cat": "small", "name": "OpenClaw", "line": "סוכן קוד פתוח על המחשב שלך", "what": "סוכן בקוד פתוח, כמו גם Hermes, למי שרוצה לבנות סוכן משלו על המחשב שלו.", "special": ["שליטה מלאה, בלי תלות בחברה אחת"], "who": "למי שאוהב לבנות ולשלוט בעצמו."}];
+const T=[{"id": "claude", "cat": "chat", "name": "Claude", "line": "כתיבה, ניתוח ומסמכים ארוכים", "what": "הצ'אט של Anthropic. ידוע בדיוק, בכתיבה נקייה וביכולת לעבוד עם מסמכים ארוכים מאוד.", "special": ["Haiku: הכי מהיר והכי זול, למשימות קטנות", "Sonnet: האיזון היומיומי, חכם ומהיר", "Opus: הכי חכם לחשיבה עמוקה, קוד מסובך וניתוח ארוך", "Fable: הכי חזק במשפחה, למשימות הכי ארוכות וקריטיות", "על אותם מודלים יש גם Claude Code לקוד ו־Claude Duet לסוכן עבודה"], "who": "למי שכותב הרבה, עובד עם מסמכים ורוצה תשובות מדויקות.", "company": "Anthropic", "logo": "claude", "free": "yes", "freeNote": "לפי הסיכומים: בחינם יש את הצ'אט, עד שנגמרת המכסה"}, {"id": "claude-code", "cat": "code", "name": "Claude Code", "line": "קלוד למתכנתים, בתוך הפרויקט", "what": "כלי סוכני שקורא את הקבצים שלך, מריץ פקודות, עורך קוד ומבין את כל הפרויקט.", "special": ["לא צ'אט: בצ'אט מקבלים קוד ומעתיקים, כאן נותנים משימה והוא מבצע אותה", "אותם מודלים כמו Claude, ממשק אחר: אחד מדבר איתך, השני עובד בתוך המחשב"], "who": "למי שכותב קוד ורוצה עזרה בתוך הפרויקט עצמו.", "company": "Anthropic", "logo": "claude"}, {"id": "claude-duet", "cat": "agent", "name": "Claude Duet", "line": "סוכן עבודה שבודק מייל ויומן לבד", "what": "אפליקציה נפרדת שבודקת לבד את הכלים המחוברים, כמו מייל ויומן, מכינה בריף בוקר, מציעה פעולות וממשיכה לעבוד גם כשאתה מתרחק.", "special": ["בנוי לבקש אישור לפני פעולות חשובות, כמו שליחת מייל או קנייה. אבל במשימות מתוזמנות הוא לא תמיד שואל קודם", "רץ על Opus 5.5", "זמין ב־iOS, אנדרואיד, מק ובווב, במסלולי Pro, Max, Ultra ו־Team"], "who": "לאנשי מקצוע ועסקים קטנים שרוצים עוזר שינהל את יום העבודה.", "company": "Anthropic", "logo": "claude", "free": "paid", "freeNote": "רק במנוי Pro, Max, Ultra או Team", "deep": {"blocks": [["מה צריך כדי להשתמש", "מנוי Claude במסלול Pro, Max, Ultra או Team. אפליקציה נפרדת ל־iOS, אנדרואיד, מק ווב."], ["איפה זה עובד", "ביותר מ־150 מדינות. עדיין לא באיחוד האירופי, בבריטניה ובשווייץ."], ["חשוב לדעת", "בנוי לבקש אישור לפני פעולות חשובות כמו שליחת מייל או קנייה, אבל יש מקרים שהוא לא שואל קודם, למשל במשימות מתוזמנות."], ["ציר זמן", "תצוגה מקדימה מ־21.10.2026. יצא ממנה וירד ממנו התור ב־10.12.2026. בצוותים (Team) הוא נדלק אוטומטית ב־17.12.2026, אם הבעלים לא בחר אחרת."]], "sources": [{"t": "Claude changelog: Claude Duet is out of research preview", "u": "https://claude.com/changelog/claude-duet-out-of-research-preview"}, {"t": "Unite.AI: Anthropic Ends Claude Duet Research Preview", "u": "https://www.unite.ai/anthropic-ends-claude-duet-research-preview-and-removes-waitlist/"}]}}, {"id": "chatgpt", "cat": "chat", "name": "ChatGPT", "line": "הכי מוכר, הכי הרבה כלים", "what": "הצ'אט של OpenAI ואחד הכלים הכי פופולריים בעולם: טקסט, תמונות, קול, קבצים וזיכרון במקום אחד.", "special": ["המשפחה הנוכחית היא GPT-6", "Codex הוא כלי הקוד של OpenAI", "Dots הוא הסוכן שתמיד דלוק"], "who": "למי שרוצה להתחיל הכי בקלות ולקבל הכי הרבה אפשרויות.", "company": "OpenAI", "free": "yes", "freeNote": "יש מסלול חינמי. גם יצירת תמונות זמינה בו, עם מכסה", "deep": {"blocks": [["תמונות", "ChatGPT Images 2.5 זמין בכל המסלולים, כולל החינמי, במחשב, בנייד ובווב. בחינם יש מכסה."], ["הסוכן", "Dots כלול ב־Plus, Pro ו־Business. לא במסלול החינמי."], ["המודל החדש", "GPT-6.3 Astra הושק ב־11.12.2026, ותפס את המקום הראשון בדירוג בניית האתרים של Arena."]], "sources": [{"t": "OpenAI: Introducing ChatGPT Images 2.5", "u": "https://openai.com/index/introducing-chatgpt-images-2-5/"}, {"t": "Arena: Code Arena WebDev", "u": "https://arena.ai/leaderboard/code/webdev"}]}}, {"id": "dots", "cat": "agent", "name": "Dots", "line": "הסוכן של ChatGPT שתמיד דלוק", "what": "סוכנים שתמיד דלוקים בתוך ChatGPT, לומדים מה חשוב לך וממשיכים פרויקטים בין שיחות.", "special": ["לכל dot יש מחשב ענן משלו", "עובד גם בתוך Slack ו־Teams", "כלול ב־ChatGPT Plus, Pro ו־Business. לא במסלול החינמי", "כל קנייה דורשת את האישור שלך"], "who": "למי שכבר עובד ב־ChatGPT ורוצה עובד שממשיך לבד.", "company": "OpenAI", "free": "paid", "freeNote": "רק ב־Plus, Pro או Business", "deep": {"blocks": [["מה צריך כדי להשתמש", "מנוי ChatGPT Plus, Pro, Business Standard או Business Premium. בארגונים (Enterprise) הוא דולק כברירת מחדל."], ["איפה זה עובד", "בכל העולם, כולל האיחוד האירופי, בריטניה ושווייץ, מגיל 18."], ["קניות", "כל קנייה דורשת את האישור שלך. הארנק (Wallet) זמין כרגע רק ב־Plus ו־Pro בארה\"ב."], ["ציר זמן", "הושק בספטמבר 2026 ל־Pro ולעסקים. מ־2.12.2026 גם ב־Plus."]], "sources": [{"t": "OpenAI: Bringing dots to more people in ChatGPT", "u": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"}, {"t": "Digital Trends: ChatGPT Plus just got dots", "u": "https://www.digitaltrends.com/computing/chatgpt-plus-just-got-the-ai-agent-that-used-to-need-a-100-pro-plan/"}]}}, {"id": "gemini", "cat": "chat", "name": "Gemini", "line": "ה־AI שחי בתוך גוגל", "what": "ה־AI של Google. היתרון הכי גדול שלו הוא שהוא כבר מחובר ל־Gmail, Drive, Docs, YouTube ומפות.", "special": ["הכי מהיר לסכם מיילים, מסמכים ופגישות", "Gemini Spark הוא הסוכן של גוגל", "NotebookLM הוא כלי המחקר מהמסמכים שלך"], "who": "למי שהחיים שלו בגוגל. מחוץ לגוגל הוא פחות ייחודי.", "company": "Google", "logo": "googlegemini", "deep": {"blocks": [["וידאו", "Gemini Omni מחליף את Veo באפליקציית Gemini. גרסה 1.2 Flash מובילה בדירוג הווידאו של Arena. מנויי Ultra מקבלים אותה באפליקציה, ובחינם אפשר לנסות חלק מהיכולות ב־Flow וב־Google Vids."], ["הסוכן", "Gemini Tasks (לשעבר Spark) חינמי בכ־190 מדינות."]], "sources": [{"t": "Android Authority: Gemini Omni 1.2 Flash", "u": "https://www.androidauthority.com/google-gemini-omni-1-2-flash-announced-3732209/"}, {"t": "Gemini: video generation", "u": "https://gemini.google/overview/video-generation/"}]}}, {"id": "gemini-spark", "cat": "agent", "name": "Gemini Tasks", "line": "הסוכן של גוגל, עובד ברקע, וחינמי", "what": "סוכן שעובד ברקע בתוך אפליקציית Gemini ומנהל משימות בעולם גוגל: מייל, יומן, Drive, מפות ועוד. בממשק יש מתג בין Chat ל־Tasks.", "special": ["בהתחלה נקרא Gemini Spark, והשם שונה ל־Tasks", "חינמי בכ־190 מדינות, חוץ מהאיחוד האירופי, בריטניה, שווייץ וניגריה", "עד 15 משימות רצות במקביל"], "who": "למי שרוצה סוכן חינמי שעובד בתוך גוגל.", "company": "Google", "logo": "googlegemini", "free": "yes", "freeNote": "חינמי בכ־190 מדינות", "deep": {"blocks": [["מה צריך כדי להשתמש", "חשבון גוגל אישי, מגיל 18. עוברים במתג מ־Chat ל־Tasks באפליקציית Gemini."], ["כמה זה עולה", "חינם בכ־190 מדינות ואזורים. לא באיחוד האירופי, בשווייץ, בבריטניה ובניגריה."], ["מגבלות", "עד 15 משימות רצות במקביל. בגרסה החינמית: עד 10 משימות מתוזמנות, כל אחת עד פעם ביום."], ["ציר זמן", "הוצג כ־Gemini Spark במאי 2026. ב־17.11.2026 שונה השם ל־Tasks ונפתח בחינם ב־6 מדינות. ב־2.12.2026 נפתח בכ־190 מדינות."]], "sources": [{"t": "9to5Google: Gemini Tasks free around the world", "u": "https://9to5google.com/2026/12/02/gemini-tasks-free-world/"}, {"t": "AlphaSignal: Gemini Tasks free across 190 countries", "u": "https://alphasignal.ai/news/google-opens-gemini-tasks-to-free-users-across-190-countries"}]}, "alias": "Gemini Spark ספארק"}, {"id": "notebooklm", "cat": "research", "name": "NotebookLM", "line": "מחקר רק מהמסמכים שלך", "what": "אתה מעלה מסמכים, והוא עונה רק מהם, עם מקורות.", "special": ["מעולה ללמידה, לתחקיר ולעבודה עם חומר שלך", "היום נקרא גם Gemini Notebook"], "who": "לסטודנטים ולמי שחוקר חומר משלו.", "company": "Google", "logo": "notebooklm"}, {"id": "grok", "cat": "chat", "name": "Grok", "line": "זמן אמת מ־X, סגנון ישיר", "what": "הצ'אט של xAI, חי בתוך X. מקבל מידע בזמן אמת: חדשות, טרנדים ודיונים לפני שהם מגיעים לחדשות הרגילות.", "special": ["Grok 4.7: הדגם החזק כרגע, לקוד, סוכנים ועבודת ידע", "Grok 4 Heavy: כמה סוכנים שחושבים ביחד על השאלות הכי קשות", "Grok Code ו־Grok Build: כלי קוד למתכנתים", "Grok Bot: סוכן רקע עם מחשב משלו"], "who": "למי שרוצה חדשות וטרנדים בזמן אמת.", "note": "פוסטים ב־X הם לא בהכרח מידע נכון. כדאי לבדוק מקור.", "company": "xAI", "free": "yes", "freeNote": "לפי הסיכומים: בחינם יש צ'אט ותמונות, בתוך מכסה"}, {"id": "muse", "cat": "agent", "name": "Muse", "line": "הסוכן של Meta למשימות יומיומיות", "what": "Muse הוא הסוכן: שולח מייל, מזמין, ממלא טפסים, משווה מחירים ומנהל סידורים. הוא רץ על מחשב וירטואלי פרטי משלו.", "special": ["Muse Spark זה המוח: המודל של Meta", "Muse זה הסוכן שעושה משימות", "Meta AI זה הצ'אט שבתוך וואטסאפ, אינסטגרם, פייסבוק ומסנג'ר", "חינמי לרוב השימושים, עם מנויים בתשלום למי שרוצה יותר"], "who": "למי שרוצה עזרה בסידורים של היום־יום, איפה שהוא כבר נמצא.", "note": "Muse עוד לא הושק רשמית בישראל.", "company": "Meta", "logo": "meta", "free": "yes", "freeNote": "חינמי לרוב השימושים. עוד לא בישראל", "deep": {"blocks": [["כמה זה עולה", "חינמי לרוב מה שאנשים צריכים, עם מנויים בתשלום למי שרוצה יותר שימוש."], ["איפה זה זמין", "ארה\"ב (מ־8.9.2026), בריטניה (24.11.2026) והאיחוד האירופי (7.12.2026), ועוד מדינות. בישראל עוד לא הושק רשמית."], ["איך משתמשים", "באפליקציה ל־iOS ואנדרואיד, באתר muse.ai ובוואטסאפ, מגיל 18."]], "sources": [{"t": "Unite.AI: Meta makes Muse available across the EU", "u": "https://www.unite.ai/meta-makes-muse-ai-agent-available-across-the-european-union/"}, {"t": "JFeed: Meta blocks Instinct on WhatsApp in Israel", "u": "https://www.jfeed.com/tech/meta-instinct-whatsapp-israel"}]}}, {"id": "instinct", "cat": "agent", "name": "Instinct", "line": "סוכן שמדברים איתו בהודעות", "what": "סוכן אישי בלי אפליקציה ללמוד: שולחים לו הודעה, והוא קורא מיילים, מזמין, קונה, מבטל מנויים, בודק טיסות ושולח מיילים.", "special": ["כמו לשלוח הודעה לחבר: תזמין לי, תבדוק לי, תבטל לי", "ב־14 בדצמבר 2026 Meta חסמה אותו בוואטסאפ ברוב העולם, כולל ישראל", "ב־16 בדצמבר בית הדין לתחרות בירושלים הוציא צו זמני נגד החסימה בישראל. דיון נקבע ל־24 בדצמבר", "ממשיך גם בטלגרם, בסיגנל ובאפליקציה שלו"], "who": "למי שרוצה עוזר אישי בלי ללמוד אפליקציה חדשה.", "note": "המצב בוואטסאפ בישראל עדיין משתנה. כדאי לבדוק לפני שמסתמכים עליו.", "deep": {"blocks": [["מה קרה בוואטסאפ", "Meta חסמה את Instinct בוואטסאפ החל מ־14.12.2026 ברוב העולם. הוא נשאר בוואטסאפ רק באירופה, בברזיל ובטורקיה."], ["ומה בישראל", "רשות התחרות פנתה לבית הדין לתחרות, וב־16.12.2026 ניתן צו זמני שאוסר על Meta להגביל סוכני AI בוואטסאפ בישראל. דיון נקבע ל־24.12.2026. עוד לא ברור אם השירות חזר לעבוד בוואטסאפ."], ["איפה עוד אפשר", "טלגרם, סיגנל והאפליקציה של Instinct עצמו."]], "sources": [{"t": "Israel Hayom: Court bars WhatsApp limits on AI agents", "u": "https://www.israelhayom.com/2026/12/16/whatsapp-meta-ai-agents-injunction-competition-tribunal/"}, {"t": "JFeed: Israel bars Meta from blocking Instinct", "u": "https://www.jfeed.com/tech/meta-whatsapp-instinct-ai-injunction-israel"}, {"t": "Digital Trends: Instinct could lose WhatsApp on December 14", "u": "https://www.digitaltrends.com/phones/instinct-could-lose-whatsapp-on-december-14-but-you-can-still-text-it-elsewhere/"}]}, "alias": "אינסטינקט וואטסאפ"}, {"id": "perplexity", "cat": "research", "name": "Perplexity", "line": "תשובה עם מקורות לבדיקה", "what": "מנוע תשובות: אתה שואל ומקבל תשובה עם לינקים, כדי לבדוק מאיפה המידע הגיע.", "special": ["יש לו דפדפן משלו, Comet, שיכול לבצע משימות", "קישור הוא לא הוכחה: תמיד לפתוח את המקור"], "who": "למחקר מהיר שבו חייבים לדעת מאיפה המידע הגיע.", "logo": "perplexity"}, {"id": "deepseek", "cat": "research", "name": "DeepSeek", "line": "חזק במתמטיקה וקוד, וזול", "what": "מודל סיני חזק מאוד במתמטיקה ובקוד, וזול מאוד ביחס לביצועים.", "special": ["הפתיע את כולם ביחס עלות־תועלת"], "who": "למי שרוצה כוח חישוב בלי לשלם הרבה.", "logo": "deepseek"}, {"id": "mistral", "cat": "research", "name": "Mistral", "line": "אירופאי, עם דגש על פרטיות", "what": "AI אירופאי שטוב למחקר עמוק, מסמכים, מיילים ויומן, עם תשובות מצוטטות.", "special": ["היום נקרא Vibe, לשעבר Le Chat", "דגש על פרטיות"], "who": "למי שחשוב לו שהמידע יישאר באירופה.", "logo": "mistralai"}, {"id": "copilot", "cat": "chat", "name": "Copilot", "line": "עוזר בתוך Word, Excel ו־Teams", "what": "ה־AI של מיקרוסופט שחי בתוך Word, Excel, Outlook ו־Teams: מסכם מיילים, מכין מצגות ומוצא מסמכים.", "special": ["Autopilot הוא הסוכן של מיקרוסופט שתמיד דלוק", "הכי טוב למי שהעבודה שלו במיקרוסופט"], "who": "למי שהקבצים, המיילים והפגישות שלו בסביבת מיקרוסופט.", "company": "Microsoft"}, {"id": "cursor", "cat": "code", "name": "Cursor", "line": "עורך קוד עם AI בפנים", "what": "עורך קוד שבנוי על VS Code, וה־AI מובנה בתוכו ולא כתוסף.", "special": ["מכיר את כל הקוד שלך, אז התשובות מבוססות על הפרויקט האמיתי"], "who": "למתכנתים שרוצים AI בתוך העורך.", "logo": "cursor"}, {"id": "lovable", "cat": "code", "name": "Lovable", "line": "כותבים משפט, מקבלים אתר", "what": "אתה כותב במשפט מה אתה רוצה, ומקבל אתר או אפליקציה עובדת.", "special": ["הכי טוב לאב טיפוס מהיר, לדף נחיתה או לכלי קטן", "אב טיפוס הוא לא מוצר: לפני שימוש אמיתי בודקים אבטחה ופרטיות"], "who": "למי שרוצה לבנות בלי לדעת לתכנת."}, {"id": "hark", "cat": "small", "name": "Hark", "line": "סוכן שלוחץ באתרים כמוך", "what": "נכנס לאתרים ולוחץ כמוך: ממלא טפסים, מזמין ומנהל אדמין, בדפדפן ענן.", "special": ["טוב למשימות שדורשות ללחוץ באתר אמיתי"], "who": "למי שיש לו הרבה טפסים וסידורים באתרים."}, {"id": "fo", "cat": "small", "name": "Fo", "line": "סוכן צעיר ומהיר בהודעות", "what": "סוכן צעיר ומהיר, הושק בספטמבר 2026, למשימות יומיומיות בהודעות.", "special": ["עובד בהודעות, בלי ממשק חדש"], "who": "למי שרוצה לנסות סוכן חדש למשימות קטנות."}, {"id": "poke", "cat": "small", "name": "Poke", "line": "תזכורות וסידורים בהודעה", "what": "סוכן בהודעות, טוב לתזכורות, משימות קטנות וסידורים מהירים.", "special": ["חינמי להתחלה, ויש גם Poke Pro בתשלום"], "who": "למי שרוצה עזרה קטנה ומהירה ביום־יום.", "free": "yes", "freeNote": "לפי הסיכומים: חינמי להתחלה, ויש Poke Pro בתשלום"}, {"id": "manus-cue", "cat": "small", "name": "Manus Cue", "line": "עובד שעות לבד ומחזיר עבודה גמורה", "what": "סוכן כללי שמקבל משימה גדולה, מחלק אותה לחלקים, מבצע בענן ומודיע כשהוא גומר.", "special": ["לא רק תשובה: מצגת, אתר או דוח מחקר", "אחד הסוכנים הראשונים שהוכיחו שסוכן יכול לתכנן ולבצע משימות ארוכות לבד"], "who": "למי שרוצה לקבל בחזרה עבודה גמורה."}, {"id": "openclaw", "cat": "small", "name": "OpenClaw", "line": "סוכן קוד פתוח על המחשב שלך", "what": "סוכן בקוד פתוח, כמו גם Hermes, למי שרוצה לבנות סוכן משלו על המחשב שלו.", "special": ["שליטה מלאה, בלי תלות בחברה אחת"], "who": "למי שאוהב לבנות ולשלוט בעצמו."}];
 const CO=[{"name": "Anthropic", "sub": "המשפחה של Claude", "logo": "anthropic", "cat": "chat", "items": [["צ'אט", "Claude", "claude"], ["קוד", "Claude Code", "claude-code"], ["סוכן", "Claude Duet", "claude-duet"]]}, {"name": "OpenAI", "sub": "המשפחה של ChatGPT", "word": "OpenAI", "cat": "chat", "items": [["צ'אט", "ChatGPT", "chatgpt"], ["קוד", "Codex", null], ["סוכן", "Dots", "dots"]]}, {"name": "Google", "sub": "המשפחה של Gemini", "logo": "google", "cat": "chat", "items": [["צ'אט", "Gemini", "gemini"], ["סוכן", "Gemini Spark", "gemini-spark"], ["מחקר", "NotebookLM", "notebooklm"]]}, {"name": "Meta", "sub": "המשפחה של Muse", "logo": "meta", "cat": "agent", "items": [["צ'אט", "Meta AI", null], ["מוח", "Muse Spark", null], ["סוכן", "Muse", "muse"]]}, {"name": "xAI", "sub": "המשפחה של Grok", "word": "xAI", "cat": "chat", "items": [["צ'אט", "Grok", "grok"], ["קוד", "Grok Build", null], ["סוכן", "Grok Bot", null]]}];
+const RANK=[{"id": "code", "label": "בניית אתרים וקוד", "src": "Arena · Code Arena WebDev", "date": "11.12.2026", "url": "https://arena.ai/leaderboard/code/webdev", "top": [["GPT-6.3 Astra (Max)", "OpenAI", null, "1,829"], ["Claude Opus 5.5 (Max)", "Anthropic", "claude", "1,817"], ["Claude Fable 5.2 (xHigh)", "Anthropic", "claude", "1,815"]], "where": "GPT-6.3 Astra ב־ChatGPT וב־Codex. Opus 5.5 ו־Fable 5.2 ב־Claude וב־Claude Code.", "note": "ההפרשים קטנים: 12 נקודות בין המקום הראשון לשני."}, {"id": "image", "label": "תמונות מטקסט", "src": "Arena · Text-to-Image", "date": "29.11.2026", "url": "https://arena.ai/leaderboard/text-to-image", "top": [["GPT-Image-2.5 Sunburst", "OpenAI", null, "1,430"]], "where": "בתוך ChatGPT, בשם ChatGPT Images 2.5.", "free": "yes", "freeNote": "זמין גם במסלול החינמי, עם מכסה", "note": "מוביל ב־16 נקודות על המקום השני."}, {"id": "video", "label": "וידאו מטקסט", "src": "Arena · Text-to-Video", "date": "1.12.2026", "url": "https://arena.ai/leaderboard/text-to-video", "top": [["Gemini Omni 1.2 Flash", "Google", "googlegemini", "1,541"]], "where": "באפליקציית Gemini (מנוי Ultra). חלק מהיכולות בחינם ב־Flow וב־Google Vids.", "free": "partial", "freeNote": "חלק מהיכולות בחינם", "note": "מוביל ב־27 נקודות על המקום השני."}, {"id": "text", "label": "שיחה וכתיבה", "src": "Arena · Text", "date": "22.11.2026", "url": "https://lmarena.ai/leaderboard/text", "top": [["Gemini 4 Carbon (High)", "Google", "googlegemini", "1,527"]], "where": "באפליקציית Gemini.", "note": "מוביל ב־7 נקודות. Anthropic מחזיקה 8 מתוך 15 המקומות הראשונים. הדירוג הזה נעשה לפני ש־GPT-6.3 Astra יצא."}, {"id": "smart", "label": "הכי חכם במבחנים קבועים", "src": "Artificial Analysis · Intelligence Index", "date": "נבדק ב־17.12.2026", "url": "https://artificialanalysis.ai/leaderboards/models", "top": [["Gemini 4 Carbon (high)", "Google", "googlegemini", null], ["Claude Opus 5.5 (max)", "Anthropic", "claude", null]], "where": "Gemini באפליקציית Gemini, Opus 5.5 ב־Claude.", "note": "שניהם מוצגים כמודלים עם האינטליגנציה הגבוהה ביותר."}];
+const NEWS=[["16.12.2026", "צו זמני בישראל נגד חסימת סוכני AI בוואטסאפ", "בית הדין לתחרות בירושלים אסר על Meta להגביל סוכנים כמו Instinct בוואטסאפ בישראל. דיון ב־24.12.", "instinct", "https://www.israelhayom.com/2026/12/16/whatsapp-meta-ai-agents-injunction-competition-tribunal/"], ["14.12.2026", "Meta חסמה את Instinct בוואטסאפ ברוב העולם", "הוא נשאר בוואטסאפ רק באירופה, בברזיל ובטורקיה.", "instinct", "https://www.digitaltrends.com/phones/instinct-could-lose-whatsapp-on-december-14-but-you-can-still-text-it-elsewhere/"], ["11.12.2026", "GPT-6.3 Astra עלה למקום הראשון בבניית אתרים", "המודל החדש של OpenAI עקף את Claude Opus 5.5 בדירוג WebDev של Arena.", "chatgpt", "https://arena.ai/leaderboard/code/webdev"], ["10.12.2026", "Claude Duet יצא מתצוגה מקדימה", "בלי תור, ביותר מ־150 מדינות, למנויי Pro, Max, Ultra ו־Team.", "claude-duet", "https://claude.com/changelog/claude-duet-out-of-research-preview"], ["7.12.2026", "Muse הגיע לאיחוד האירופי", "חינמי לרוב השימושים, מגיל 18, באפליקציה, באתר ובוואטסאפ.", "muse", "https://www.unite.ai/meta-makes-muse-ai-agent-available-across-the-european-union/"], ["2.12.2026", "Gemini Tasks נפתח בחינם בכ־190 מדינות", "הסוכן של גוגל, לשעבר Spark, בלי מנוי.", "gemini-spark", "https://9to5google.com/2026/12/02/gemini-tasks-free-world/"], ["2.12.2026", "Dots הגיע ל־ChatGPT Plus", "הסוכן שתמיד דלוק כבר לא רק במסלול Pro.", "dots", "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"]];
+const GLOSS=[["צ'אטבוט", "תוכנה שאתה כותב לה והיא עונה. היא לא עושה פעולות בשבילך, רק מדברת."], ["סוכן (Agent)", "AI שמקבל מטרה ומבצע כמה צעדים לבד: נכנס לאתרים, ממלא טפסים, שולח הודעות. סוכן טוב מבקש אישור לפני כסף או שליחה."], ["מודל", "ה'מוח' שמאחורי הכלי. למשל Opus 5.5 הוא מודל, ו־Claude הוא האפליקציה שמשתמשת בו."], ["מחשב ענן", "מחשב שרץ אצל החברה ולא אצלך. סוכנים משתמשים בו כדי לעבוד גם כשהטלפון שלך סגור."], ["מכסה", "כמה אפשר להשתמש בכלי בפרק זמן מסוים. בגרסה חינמית היא קטנה יותר."], ["תצוגה מקדימה", "שלב ניסיון לפני שהכלי פתוח לכולם. לפעמים יש תור המתנה."], ["קוד פתוח", "תוכנה שהקוד שלה פתוח לכולם. אפשר להריץ אותה על המחשב שלך, בלי תלות בחברה אחת."], ["Arena", "אתר שמדרג מודלים לפי הצבעות עיוורות: אנשים רואים שתי תשובות בלי לדעת מי כתב אותן, ובוחרים את הטובה יותר."], ["ציון Arena (דירוג)", "מספר שמראה כמה פעמים מודל ניצח אחרים בהצבעות. הפרש של כמה נקודות הוא כמעט תיקו."], ["Artificial Analysis", "חברה שבודקת מודלים במבחנים קבועים, אותם מבחנים לכולם, ומדרגת לפי התוצאות."], ["פרומפט", "ההוראה שאתה כותב ל־AI. ככל שהיא ברורה ומפורטת יותר, התוצאה טובה יותר."]];
+const QUIZ={"write": ["claude", "chatgpt", "gemini"], "code": ["claude-code", "cursor", "lovable"], "media": ["chatgpt", "gemini", "grok"], "tasks": ["gemini-spark", "claude-duet", "dots", "muse", "instinct"], "research": ["perplexity", "notebooklm", "gemini"], "news": ["grok", "perplexity"]};
+const CHECKED="17.12.2026";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const bidi=s=>esc(s).replace(/([A-Za-z][A-Za-z0-9.\- ]*[A-Za-z0-9]|[A-Za-z]|\d+(?:\.\d+)?)/g,"<bdi>$1</bdi>");
+const bidi=s=>esc(s).replace(/([A-Za-z][A-Za-z0-9.\- ]*[A-Za-z0-9]|[A-Za-z]|\d[\d.,:]*)/g,"<bdi>$1</bdi>");
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
-function tile(t){
+const RM=matchMedia("(prefers-reduced-motion:reduce)");
+const smooth=()=>RM.matches?"auto":"smooth";
+
+/* saved (favorites) */
+let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem("ai26-saved")||"[]").filter(id=>byId[id])}catch(e){}
+const isSaved=id=>SAVED.includes(id);
+function toggleSave(id){SAVED=isSaved(id)?SAVED.filter(x=>x!==id):[...SAVED,id];try{localStorage.setItem("ai26-saved",JSON.stringify(SAVED))}catch(e){}
+  toast(isSaved(id)?"נשמר בשמורים":"הוסר מהשמורים");}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+
+function tile(t,big){
   if(t.logo&&LOGO[t.logo]){const L=LOGO[t.logo];return `<span class="lt logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#${L.hex}"><path d="${L.path}"/></svg></span>`}
   if(t.word) return `<span class="lt word" aria-hidden="true">${esc(t.word)}</span>`;
-  return `<span class="ci c-${t.cat}" aria-hidden="true">${IC[t.cat]}</span>`;
+  return `<span class="ci c-${t.cat||"chat"}" aria-hidden="true">${IC[t.cat||"chat"]}</span>`;
 }
-const rowHTML=t=>`<a class="row" href="#/tool/${t.id}">${tile(t)}<span class="tx"><b><bdi>${esc(t.name)}</bdi></b><span>${bidi(t.line)}</span></span><span class="chev"></span></a>`;
+const freeTag=t=>t.free==="yes"?`<span class="ft yes">חינם</span>`:t.free==="partial"?`<span class="ft part">חלקית בחינם</span>`:"";
+const rowHTML=t=>`<a class="row" href="#/tool/${t.id}">${tile(t)}<span class="tx"><b><bdi>${esc(t.name)}</bdi>${isSaved(t.id)?'<i class="star" aria-label="שמור">★</i>':""}</b><span>${bidi(t.line)}</span><span class="tags">${freeTag(t)}${t.deep?'<span class="ft dg">מדריך מלא</span>':""}</span></span><span class="chev"></span></a>`;
 
 /* companies */
-$("#rail").innerHTML=CO.map(c=>`<div class="co glass">
+function drawCompanies(){$("#rail").innerHTML=CO.map(c=>`<div class="co glass">
   <div class="co-h">${tile(c)}<div><b><bdi>${esc(c.name)}</bdi></b><small>${bidi(c.sub)}</small></div></div>
-  <ul>${c.items.map(([role,name,id])=>`<li>${id&&byId[id]?`<a href="#/tool/${id}"><em>${role}</em><bdi>${esc(name)}</bdi></a>`:`<span class="x"><em>${role}</em><bdi>${esc(name)}</bdi></span>`}</li>`).join("")}</ul></div>`).join("");
+  <ul>${c.items.map(([role,name,id])=>`<li>${id&&byId[id]?`<a href="#/tool/${id}"><em>${role}</em><bdi>${esc(byId[id].name)}</bdi></a>`:`<span class="x"><em>${role}</em><bdi>${esc(name)}</bdi></span>`}</li>`).join("")}</ul></div>`).join("")}
 
 /* tools list */
 let cat="all",q="";
 const norm=s=>s.toLowerCase().replace(/[׳'"־\-]/g,"");
 function render(){
   const nq=norm(q.trim());
-  const list=T.filter(t=>(cat==="all"||t.cat===cat)&&(!nq||norm([t.name,t.line,t.what,t.special.join(" "),t.who,CN[t.cat],t.company||""].join(" ")).includes(nq)));
+  const list=T.filter(t=>(cat==="all"||(cat==="free"?t.free==="yes"||t.free==="partial":t.cat===cat))&&(!nq||norm([t.name,t.line,t.what,t.special.join(" "),t.who,CN[t.cat],t.company||"",t.alias||""].join(" ")).includes(nq)));
   let html="";
   if(!list.length) html=`<div class="empty glass">לא נמצא כלי שמתאים לחיפוש.<br><button type="button" id="reset">ניקוי החיפוש והסינון</button></div>`;
   else if(cat==="all"&&!nq){
-    for(const [k,v] of CATS.slice(1)){const g=list.filter(t=>t.cat===k);if(g.length)html+=`<div class="group"><h3>${v}</h3><div class="list glass">${g.map(rowHTML).join("")}</div></div>`}
+    for(const [k,v] of CATS.slice(2)){const g=list.filter(t=>t.cat===k);if(g.length)html+=`<div class="group"><h3>${v}</h3><div class="list glass">${g.map(rowHTML).join("")}</div></div>`}
   } else html=`<div class="list glass">${list.map(rowHTML).join("")}</div>`;
+  if(cat==="free"&&list.length) html=`<p class="note" style="margin:0 6px 10px">חינם = יש גרסה חינמית, לרוב עם מכסה. הפרטים בדף של כל כלי.</p>`+html;
   $("#groups").innerHTML=html;
   $("#count").textContent=list.length===T.length?`${T.length} כלים`:`${list.length} מתוך ${T.length} כלים`;
   const r=$("#reset");if(r)r.onclick=()=>{q="";cat="all";$("#q").value="";$("#searchbox").classList.remove("has");drawSeg();render()};
@@ -371,7 +544,14 @@ function drawSeg(){$("#seg").innerHTML=CATS.map(([k,v])=>`<button type="button" 
 $("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;drawSeg();render()});
 $("#q").addEventListener("input",e=>{q=e.target.value;$("#searchbox").classList.toggle("has",!!q);render()});
 $("#searchbox .clear").addEventListener("click",e=>{e.preventDefault();q="";$("#q").value="";$("#searchbox").classList.remove("has");render();$("#q").focus()});
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.go;q="";$("#q").value="";$("#searchbox").classList.remove("has");drawSeg();render();$("#tools").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.go;q="";$("#q").value="";$("#searchbox").classList.remove("has");drawSeg();render();$("#tools").scrollIntoView({behavior:smooth()})}));
+
+/* share */
+async function share(title,hash){
+  const url=location.origin+location.pathname+hash;
+  try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);toast("הקישור הועתק")}catch(e){prompt("העתק את הקישור:",url)}
+}
 
 /* tool page */
 function toolHTML(t){
@@ -380,25 +560,139 @@ function toolHTML(t){
   const rel=fam.length?fam:T.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,4);
   const i=T.indexOf(t),pv=T[(i-1+T.length)%T.length],nx=T[(i+1)%T.length];
   return `<div class="thead">${tile(t)}<h1><bdi>${esc(t.name)}</bdi></h1><p>${bidi(t.line)}</p>
-    <div class="pills"><span class="pill">${CN[t.cat]}</span>${t.company?`<span class="pill"><bdi>${esc(t.company)}</bdi></span>`:""}</div></div>
+    <div class="pills"><span class="pill">${CN[t.cat]}</span>${t.company?`<span class="pill"><bdi>${esc(t.company)}</bdi></span>`:""}${t.free?`<span class="pill ${t.free}">${t.free==="yes"?"יש חינם":t.free==="partial"?"חלקית בחינם":"בתשלום"}</span>`:""}</div>
+    <div class="acts"><button type="button" class="act" id="savebtn" aria-pressed="${isSaved(t.id)}"><span class="s-on">★</span><span class="s-off">☆</span><span class="lbl">${isSaved(t.id)?"שמור":"שמירה"}</span></button>
+    <button type="button" class="act" id="sharebtn"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>שיתוף</button>
+    <a class="act" href="#/compare?a=${t.id}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 4v16M16 4v16M4 8h4M16 16h4"/></svg>השוואה</a></div></div>
+  ${t.deep?`<button type="button" class="deep" id="deepbtn"><span class="dic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4M8 7h7"/></svg></span><span class="dtx"><b>המדריך המלא ל־<bdi>${esc(t.name)}</bdi></b><small>${t.deep.blocks.map(b=>b[0]).slice(0,3).join(" · ")} · מקורות</small></span><span class="chev"></span></button>`:""}
+  ${t.freeNote?`<p class="freeline ${t.free}">${bidi(t.freeNote)}</p>`:""}
   <section class="card glass"><h2>מה זה עושה</h2><p>${bidi(t.what)}</p></section>
   <section class="card glass"><h2>מה מיוחד בו</h2>${li(t.special)}</section>
   <section class="card glass"><h2>למי זה מתאים</h2><p>${bidi(t.who)}</p></section>
-  ${t.note?`<p class="warn">${bidi(t.note)}</p>`:""}
+  ${t.note?`<p class="warn"><span aria-hidden="true">!</span>${bidi(t.note)}</p>`:""}
   <div class="fam"><h3>${fam.length?`עוד מ־<bdi>${esc(t.company)}</bdi>`:`עוד ב${CN[t.cat]}`}</h3><div class="list glass">${rel.map(rowHTML).join("")}</div></div>
   <div class="pn"><a class="glass" href="#/tool/${pv.id}"><small>הקודם</small><b><bdi>${esc(pv.name)}</bdi></b></a><a class="glass nx" href="#/tool/${nx.id}"><small>הבא</small><b><bdi>${esc(nx.name)}</bdi></b></a></div>`;
 }
+function bindTool(t){
+  const sb=$("#savebtn");if(sb)sb.onclick=()=>{toggleSave(t.id);sb.setAttribute("aria-pressed",isSaved(t.id));sb.querySelector(".lbl").textContent=isSaved(t.id)?"שמור":"שמירה";render()};
+  const sh=$("#sharebtn");if(sh)sh.onclick=()=>share(`${t.name} · עולם ה־AI`,`#/tool/${t.id}`);
+  const db=$("#deepbtn");if(db)db.onclick=()=>openSheet(t,db);
+}
+
+/* deep-dive sheet */
+let sheetReturn=null;
+function openSheet(t,from){
+  sheetReturn=from;
+  $("#sheetbody").innerHTML=`<div class="sh-h">${tile(t)}<div><b id="sheet-title"><bdi>${esc(t.name)}</bdi> · לעומק</b><small>מדריך מלא</small></div></div>
+  <div class="upd"><span>נבדק: <bdi>${CHECKED}</bdi></span><span>${t.deep.sources.length} מקורות</span></div>
+  ${t.deep.blocks.map(([h,p])=>`<section class="sb"><h3>${esc(h)}</h3><p>${bidi(p)}</p></section>`).join("")}
+  <section class="sb src"><h3>מקורות</h3><ul>${t.deep.sources.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul><p class="tiny">הקישורים נפתחים רק כשיש אינטרנט.</p></section>`;
+  const w=$("#sheet");w.hidden=false;document.body.classList.add("locked");
+  requestAnimationFrame(()=>w.classList.add("on"));
+  setTimeout(()=>$(".sheet-x").focus(),40);
+}
+function closeSheet(){const w=$("#sheet");if(w.hidden)return;w.classList.remove("on");document.body.classList.remove("locked");
+  setTimeout(()=>{w.hidden=true;if(sheetReturn)sheetReturn.focus()},RM.matches?0:260)}
+$("#sheet").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();
+  if(e.key==="Tab"&&!$("#sheet").hidden){const f=[...$("#sheet").querySelectorAll("button,a")];const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* pages */
+function rankHTML(){
+  return `<div class="ph"><p class="eyebrow">לפי דירוגים עצמאיים</p><h1>מי הכי טוב במה?</h1>
+  <p class="lead">המקום הראשון בכל משימה, בדיוק כמו שהמקורות מדרגים. עם תאריך וקישור, בלי ציון שהמצאנו.</p></div>
+  <div class="seg" id="rseg" role="group" aria-label="סינון משימה"><button type="button" data-r="all" aria-pressed="true">הכל</button>${RANK.map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false">${esc(r.label)}</button>`).join("")}</div>
+  <div id="rlist">${RANK.map(r=>`<article class="rk glass" data-id="${r.id}"><h2>${esc(r.label)}</h2>
+    <ol>${r.top.map(([n,co,logo,score],i)=>`<li class="${i===0?"first":""}"><span class="medal m${i+1}">${i+1}</span>${tile({logo,word:logo?null:co})}<span class="rt"><b><bdi>${esc(n)}</bdi></b><small><bdi>${esc(co)}</bdi>${score?` · ציון <bdi>${score}</bdi>`:""}</small></span></li>`).join("")}</ol>
+    <p class="rw"><b>איפה משתמשים:</b> ${bidi(r.where)}</p>
+    ${r.note?`<p class="rn">${bidi(r.note)}</p>`:""}
+    <div class="meta"><a href="${esc(r.url)}" target="_blank" rel="noopener"><bdi>${esc(r.src)}</bdi> · <bdi>${esc(r.date)}</bdi></a>${r.free?`<span class="ft ${r.free==="yes"?"yes":"part"}">${esc(r.freeNote)}</span>`:""}</div></article>`).join("")}</div>
+  <section class="how glass"><h2>איך זה נמדד</h2>
+    <p><b>Arena:</b> אנשים רואים שתי תשובות בלי לדעת מאיזה מודל, ובוחרים את הטובה. ככה נבנה הציון.</p>
+    <p><b>Artificial Analysis:</b> כל המודלים עוברים את אותם מבחנים קבועים.</p>
+    <p>הפרש של כמה נקודות הוא כמעט תיקו. הדירוגים משתנים כל שבוע, אז כאן מופיע תמיד התאריך.</p></section>`;
+}
+function bindRank(){$("#rseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  $("#rseg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("#rlist .rk").forEach(a=>a.hidden=!(b.dataset.r==="all"||a.dataset.id===b.dataset.r))}}
+
+function savedHTML(){
+  const L=SAVED.map(id=>byId[id]);
+  return `<div class="ph"><p class="eyebrow">נשמר רק בטלפון שלך</p><h1>השמורים שלי</h1></div>
+  ${L.length?`<div class="list glass">${L.map(rowHTML).join("")}</div>
+   ${L.length>=2?`<a class="cta glass" href="#/compare?a=${L[0].id}&b=${L[1].id}">השוואה בין שני הראשונים</a>`:""}`
+  :`<div class="empty glass"><div class="big-star" aria-hidden="true">☆</div>עוד לא שמרת כלים.<br>בדף של כל כלי יש כפתור ☆ שמירה.<br><a class="btn" href="#tools">לרשימת הכלים</a></div>`}`;
+}
+
+function quizHTML(){
+  const Q=[["goal","מה אתה רוצה לעשות?",[["write","לכתוב, ללמוד, לחשוב"],["code","לבנות אתר או קוד"],["media","ליצור תמונות או וידאו"],["tasks","שמישהו יעשה משימות בשבילי"],["research","מחקר עם מקורות"],["news","חדשות וטרנדים עכשיו"]]],
+           ["free","חשוב לך שיהיה חינם?",[["yes","כן, רק חינם"],["no","לא חייב"]]],
+           ["eco","איפה רוב העבודה שלך?",[["google","גוגל (Gmail, Drive)"],["ms","מיקרוסופט (Word, Excel)"],["any","לא משנה"]]]];
+  return `<div class="ph"><p class="eyebrow">3 שאלות, 20 שניות</p><h1>מה מתאים לי?</h1><p class="lead">תענה, ונמליץ על כלי אחד ועוד שתי חלופות.</p></div>
+  <form id="quiz">${Q.map(([k,h,opts],qi)=>`<fieldset class="qf glass"><legend><span class="qn">${qi+1}</span>${h}</legend><div class="qo">${opts.map(([v,l],i)=>`<label><input type="radio" name="${k}" value="${v}" ${i===0&&k!=="goal"?"checked":""}><span>${esc(l)}</span></label>`).join("")}</div></fieldset>`).join("")}
+  <p class="qerr" id="qerr" hidden>בחר מה אתה רוצה לעשות</p>
+  <button type="submit" class="primary">תראה לי מה מתאים</button></form><div id="qres" aria-live="polite"></div>`;
+}
+function bindQuiz(){$("#quiz").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const g=f.get("goal");
+  if(!g){$("#qerr").hidden=false;return}$("#qerr").hidden=true;
+  let ids=[...QUIZ[g]];
+  if(f.get("eco")==="google"&&!ids.includes("gemini")&&g!=="code")ids.splice(1,0,"gemini");
+  if(f.get("eco")==="google")ids.sort((a,b)=>(byId[b].company==="Google")-(byId[a].company==="Google"));
+  if(f.get("eco")==="ms"&&["write","research","tasks"].includes(g))ids.unshift("copilot");
+  let L=ids.map(id=>byId[id]).filter(Boolean);
+  const wantFree=f.get("free")==="yes";
+  if(wantFree){const fr=L.filter(t=>t.free==="yes"||t.free==="partial");L=fr.length?fr:L}
+  L=[...new Map(L.map(t=>[t.id,t])).values()].slice(0,3);
+  const [best,...alt]=L;
+  $("#qres").innerHTML=`<div class="res glass"><p class="eyebrow">ההמלצה שלנו</p><a class="best" href="#/tool/${best.id}">${tile(best)}<span><b><bdi>${esc(best.name)}</bdi></b><span>${bidi(best.line)}</span></span><span class="chev"></span></a>
+   ${wantFree&&!(best.free==="yes"||best.free==="partial")?`<p class="note">לא מצאנו כאן כלי חינמי מאומת למשימה הזו, אז זו ההמלצה הכללית.</p>`:""}
+   ${alt.length?`<h3>חלופות</h3><div class="list">${alt.map(rowHTML).join("")}</div>`:""}
+   <p class="tiny">ההמלצה מבוססת על "איך בוחרים" ועל המידע באתר. היא לא דירוג.</p></div>`;
+  $("#qres").scrollIntoView({behavior:smooth(),block:"start"})}}
+
+function compareHTML(a,b){
+  const opts=sel=>T.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("");
+  return `<div class="ph"><p class="eyebrow">זה מול זה</p><h1>השוואה</h1></div>
+  <div class="cmp-pick glass"><label><span>כלי א'</span><select id="ca">${opts(a)}</select></label><label><span>כלי ב'</span><select id="cb">${opts(b)}</select></label></div>
+  <div id="ctab"></div>`;
+}
+function drawCompare(){
+  const A=byId[$("#ca").value],B=byId[$("#cb").value];
+  const freeTxt=t=>t.free==="yes"?"יש גרסה חינמית":t.free==="partial"?"חלקית בחינם":t.free==="paid"?"רק בתשלום":"לא נבדק";
+  const rows=[["קטגוריה",t=>CN[t.cat]],["חברה",t=>t.company||"—"],["חינם?",freeTxt],["מה זה עושה",t=>t.what],["למי זה מתאים",t=>t.who]];
+  $("#ctab").innerHTML=`<div class="cmp glass"><div class="ch2"><a href="#/tool/${A.id}">${tile(A)}<b><bdi>${esc(A.name)}</bdi></b></a><a href="#/tool/${B.id}">${tile(B)}<b><bdi>${esc(B.name)}</bdi></b></a></div>
+  ${rows.map(([h,f])=>`<div class="cr"><h3>${h}</h3><div class="cc"><p>${bidi(f(A))}</p><p>${bidi(f(B))}</p></div></div>`).join("")}</div>`;
+  history.replaceState(null,"",`#/compare?a=${A.id}&b=${B.id}`);
+}
+function newsHTML(){return `<div class="ph"><p class="eyebrow">דצמבר <bdi>2026</bdi></p><h1>מה חדש</h1><p class="lead">השינויים האחרונים בכלים שבאתר, עם מקור לכל אחד.</p></div>
+  <ol class="tl">${NEWS.map(([d,h,p,id,u])=>`<li class="glass"><time><bdi>${d}</bdi></time><b>${bidi(h)}</b><p>${bidi(p)}</p><div class="nl">${byId[id]?`<a href="#/tool/${id}">לדף של <bdi>${esc(byId[id].name)}</bdi></a>`:""}<a href="${esc(u)}" target="_blank" rel="noopener">מקור</a></div></li>`).join("")}</ol>`}
+function glossHTML(){return `<div class="ph"><p class="eyebrow">בלי ג'רגון</p><h1>מילון מונחים</h1></div>
+  <div class="list glass gl">${GLOSS.map(([w,d])=>`<details><summary><b>${bidi(w)}</b><span class="chev"></span></summary><p>${bidi(d)}</p></details>`).join("")}</div>`}
+
+const PAGES={rank:[rankHTML,bindRank,"מי הכי טוב במה"],saved:[savedHTML,null,"השמורים שלי"],quiz:[quizHTML,bindQuiz,"מה מתאים לי"],
+  compare:[null,null,"השוואה"],news:[newsHTML,null,"מה חדש"],glossary:[glossHTML,null,"מילון מונחים"]};
+
+/* router */
 let lastScroll=0,fromHome=false;
+function show(view){["home","tool"].forEach(v=>$("#"+v).hidden=v!==view);document.body.classList.toggle("on-tool",view!=="home")}
 function route(){
-  const m=location.hash.match(/^#\/tool\/([\w-]+)/),t=m&&byId[m[1]];
-  if(t){
+  closeSheet();
+  const h=location.hash;const m=h.match(/^#\/(tool|rank|saved|quiz|compare|news|glossary)(?:\/([\w-]+))?(?:\?(.*))?$/);
+  if(m){
     if(!$("#home").hidden){lastScroll=scrollY;fromHome=true}
-    $("#toolbody").innerHTML=toolHTML(t);$("#home").hidden=true;$("#tool").hidden=false;document.body.classList.add("on-tool");
-    document.title=`${t.name} · עולם ה־AI ב־2026`;scrollTo(0,0);setTab("tools");
-  }else if(!m){
-    const wasTool=!$("#tool").hidden;
-    $("#tool").hidden=true;$("#home").hidden=false;document.body.classList.remove("on-tool");document.title="עולם ה־AI ב־2026";
-    if(wasTool){fromHome=false;const h=location.hash.slice(1);const el=h&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,lastScroll)}
+    const [,kind,id,qs]=m;let title="",tab=kind==="rank"?"rank":kind==="saved"?"saved":"tools";
+    if(kind==="tool"){const t=byId[id];if(!t){location.hash="#tools";return}
+      $("#toolbody").innerHTML=toolHTML(t);bindTool(t);title=t.name;$("#backlabel").textContent=fromHome?"חזרה":"כל הכלים"}
+    else if(kind==="compare"){const p=new URLSearchParams(qs||"");const a=byId[p.get("a")]?p.get("a"):"claude";let b=byId[p.get("b")]?p.get("b"):(a==="chatgpt"?"claude":"chatgpt");
+      $("#toolbody").innerHTML=compareHTML(a,b);$("#ca").onchange=$("#cb").onchange=drawCompare;drawCompare();title="השוואה";$("#backlabel").textContent="חזרה"}
+    else{const [fn,bind,tt]=PAGES[kind];$("#toolbody").innerHTML=fn();if(bind)bind();title=tt;$("#backlabel").textContent="לדף הבית"}
+    show("tool");document.title=`${title} · עולם ה־AI ב־2026`;scrollTo(0,0);setTab(tab);onScroll();
+    if(kind!=="tool")$("#toolbody h1").setAttribute("tabindex","-1");
+  }else{
+    const wasOther=!$("#tool").hidden;show("home");document.title="עולם ה־AI ב־2026";render();drawCompanies();
+    if(wasOther){fromHome=false;const id=h.slice(1);const el=id&&document.getElementById(id);el?el.scrollIntoView():scrollTo(0,lastScroll)}
+    onScroll();
   }
 }
 function goHome(target){
@@ -406,23 +700,23 @@ function goHome(target){
   history.replaceState(null,"",location.pathname+(target?"#"+target:""));route();
   if(target){const el=document.getElementById(target);if(el)el.scrollIntoView()}else scrollTo(0,0);
 }
-$("#backbtn").addEventListener("click",()=>goHome(fromHome?null:"tools"));
+$("#backbtn").addEventListener("click",()=>{const onTool=/^#\/tool\//.test(location.hash);if(onTool&&fromHome){fromHome=false;history.back()}else{fromHome=false;goHome("top")}});
 $("#brandlink").addEventListener("click",e=>{e.preventDefault();goHome("top")});
 addEventListener("hashchange",route);
 
 /* tabs + sticky bar */
 function setTab(id){document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===id))}
 document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",e=>{
-  e.preventDefault();const id=a.dataset.tab;
+  const id=a.dataset.tab;if(id==="rank"||id==="saved")return; // normal hash navigation
+  e.preventDefault();
   if(!$("#tool").hidden){goHome(id);setTab(id);return}
-  const el=document.getElementById(id);el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-  history.replaceState(null,"",location.pathname);setTab(id);
+  document.getElementById(id).scrollIntoView({behavior:smooth()});history.replaceState(null,"",location.pathname);setTab(id);
 }));
-const secs=["top","companies","tools","map","wave","choose","rules","summary"].map(id=>document.getElementById(id));
-const tabOf={top:"top",companies:"top",tools:"tools",map:"tools",wave:"tools",choose:"choose",rules:"rules",summary:"rules"};
+const secIds=["top","companies","shortcuts","tools","map","wave","choose","rules","summary"];
 function onScroll(){
   $("#bar").classList.toggle("solid",scrollY>24||!$("#tool").hidden);
-  if(!$("#home").hidden){let cur="top";for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id}setTab(tabOf[cur])}
+  if(!$("#home").hidden){let cur="top";for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=id}
+    setTab(["tools","map","wave","choose","rules","summary"].includes(cur)?"tools":"top")}
 }
 addEventListener("scroll",onScroll,{passive:true});
 
@@ -431,7 +725,7 @@ function setTheme(th){document.documentElement.dataset.theme=th;document.querySe
 try{const s=localStorage.getItem("ai26-theme");if(s==="light"||s==="dark")setTheme(s)}catch(e){}
 $("#themebtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 
-drawSeg();render();route();onScroll();
+drawSeg();drawCompanies();render();route();onScroll();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
