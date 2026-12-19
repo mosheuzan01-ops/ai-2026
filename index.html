@@ -7,7 +7,10 @@
 <meta name="description" content="כל כלי ה־AI של 2026 במקום אחד, בעברית ובפשטות: צ'אט, קוד, סוכנים ומחקר. עובד גם בלי אינטרנט.">
 <meta property="og:title" content="עולם ה־AI ב־2026">
 <meta property="og:description" content="כל כלי ה־AI של 2026 במקום אחד, בעברית ובפשטות.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://mosheuzan01-ops.github.io/ai-2026/icon-512.png">
+<meta property="og:url" content="https://mosheuzan01-ops.github.io/ai-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mosheuzan01-ops.github.io/ai-2026/">
 <meta name="theme-color" content="#0A0A1F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -436,6 +439,7 @@ body.locked{overflow:hidden}
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="#" id="brandlink"><img src="icon-192.png" alt="" width="32" height="32"><span class="bt">עולם ה־<bdi>AI</bdi></span></a>
+    <button class="iconbtn" id="siteshare" type="button" aria-label="שיתוף האתר לחברים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
     <button class="iconbtn" id="themebtn" type="button" aria-label="החלפת מצב כהה ובהיר">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -560,6 +564,40 @@ body.locked{overflow:hidden}
   </div>
 </div>
 
+<div class="sharesheet" id="sharesheet" hidden role="dialog" aria-label="שיתוף לחברים">
+  <div class="ss-card">
+    <h2>שתף לחברים</h2>
+    <p>מצאתי מדריך בעברית לכל כלי ה־AI של 2026, בפשטות: צ'אט, קוד, סוכנים ווידאו.</p>
+    <a class="ss-btn wa" id="ss-wa" target="_blank" rel="noopener">שלח בוואטסאפ</a>
+    <a class="ss-btn" id="ss-tg" target="_blank" rel="noopener">שלח בטלגרם</a>
+    <button class="ss-btn" id="ss-copy" type="button">העתק קישור</button>
+    <button class="ss-btn ghost" id="ss-close" type="button">סגור</button>
+  </div>
+</div>
+<style>
+.sharesheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:grid;align-items:end}
+.sharesheet[hidden]{display:none}
+.ss-card{background:var(--bg,#fff);color:inherit;border-radius:22px 22px 0 0;padding:20px;display:grid;gap:10px;max-width:560px;margin:0 auto;width:100%}
+.ss-card h2{margin:0;font-size:20px}.ss-card p{margin:0;opacity:.75}
+.ss-btn{display:block;text-align:center;padding:14px;border-radius:14px;background:var(--fill,#eee);color:inherit;text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer}
+.ss-btn.wa{background:#25D366;color:#fff}.ss-btn.ghost{opacity:.7}
+</style>
+<script>
+(function(){
+ var url='https://mosheuzan01-ops.github.io/ai-2026/';
+ var text='מצאתי מדריך בעברית לכל כלי ה־AI של 2026, בפשטות: צ\'אט, קוד, סוכנים ווידאו.';
+ var sheet=document.getElementById('sharesheet');
+ document.getElementById('ss-wa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
+ document.getElementById('ss-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);
+ document.getElementById('ss-copy').onclick=async function(){try{await navigator.clipboard.writeText(url);this.textContent='הועתק ✓'}catch(e){prompt('העתק את הקישור:',url)}};
+ document.getElementById('ss-close').onclick=function(){sheet.hidden=true};
+ sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.hidden=true});
+ document.getElementById('siteshare').onclick=async function(){
+   if(navigator.share){try{await navigator.share({title:'עולם ה־AI ב־2026',text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
+   sheet.hidden=false;
+ };
+})();
+</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tabs" aria-label="ניווט ראשי">
