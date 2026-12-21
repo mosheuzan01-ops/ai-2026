@@ -791,14 +791,27 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
   <dl class="hw">${HOW.why.map(([t,tx])=>`<div><dt>${esc(t)}</dt><dd>${bidi(tx)}</dd></div>`).join("")}</dl>
   <h3>איך לבחור, ב־3 צעדים</h3>
   <ol class="hs">${HOW.steps.map(s=>`<li>${bidi(s)}</li>`).join("")}</ol>
-  <h3>איזה AI עושה את המחקר הכי טוב? (דצמבר 2026)</h3>
-  <p>אין מנצח אחד, יש מנצח לפי צורך. ציוני benchmark משתנים בין מדדים, ואין דירוג מאומת יחיד.</p>
+  <h3>מחקר AI: מי עושה את המחקר הכי טוב? (דצמבר 2026)</h3>
+  <p>אין כלי אחד שהוא הטוב ביותר בכל סוגי המחקר. אחד מצטיין בדוחות ארוכים, אחר במהירות ובציטוטים, ואחר בחיפוש מאמרים. לכן הדירוג כאן לפי הצורך: כללי, אקדמי, על המסמכים שלך, או חינמי. ציוני benchmark משתנים בין מדדים, ואין דירוג מאומת יחיד.</p>
   <dl class="hw">
-  <div><dt>הכי עמוק עם מנוי: ChatGPT Deep Research, 58/70</dt><dd>עומק 10/10, קבצים ואפליקציות 10/10, ייצוא דוחות 10/10. מ־Plus ב־$20. במחקר גולמי של מודל, Claude מוביל בדירוגים אחרים.</dd></div>
-  <div><dt>הכי טוב בחינם ברשת: Gemini Deep Research, 53/70</dt><dd>עומק 9/10, חיבור ל־Gmail ו־Drive, חינם במכסה מוגבלת. על המסמכים שלך: Gemini Notebook, 50 מקורות בחינם ועונה רק מהם.</dd></div>
-  <div><dt>הכי מאומת באקדמיה: Elicit ו־Consensus, 10/10</dt><dd>דיוק ציטוטים מרבי. Elicit ב־$49 לחודש לסקירות שיטתיות, Semantic Scholar חינם לגמרי עם 240 מיליון מאמרים.</dd></div>
-  <div><dt>חיפוש מהיר עם מקורות: Perplexity, 52/70</dt><dd>אמינות ציטוטים 9/10, מקורות בכל תשובה. בחינם מחקר עמוק אחד בחודש.</dd></div>
-  </dl></section>`}
+  <div><dt>הכי עמוק עם מנוי: ChatGPT Deep Research, 58/70, $20</dt><dd>עומק 10/10, קבצים ואפליקציות 10/10, ייצוא Word/PDF/Markdown 10/10. חוקר רשת, קבצים ו־Drive. במחקר גולמי של מודל, Claude Opus מוביל במדדים אחרים.</dd></div>
+  <div><dt>הכי טוב בחינם ברשת: Gemini Deep Research, 53/70</dt><dd>עומק 9/10, חיפוש רב־שלבי, חיבור ל־Gmail ו־Drive, דוח שהופך ל־Audio Overview. שדרוג זול: AI Plus ב־$4.99.</dd></div>
+  <div><dt>הכי מאומת באקדמיה: Elicit, 54/70, $49</dt><dd>138 מיליון מאמרים, דיוק ציטוטים 10/10, חילוץ נתונים וסקירות שיטתיות. Consensus סורק 400 מיליון מאמרים, גם 10/10.</dd></div>
+  <div><dt>על המסמכים שלך: Gemini Notebook, 51/70, חינם</dt><dd>50 מקורות בחינם, 300 ב־Pro, עונה רק מתוך מה שהעלית, פחות הזיות.</dd></div>
+  <div><dt>חיפוש מהיר עם מקורות: Perplexity, 52/70</dt><dd>אמינות ציטוטים 9/10, מקורות בכל תשובה. בחינם מחקר עמוק אחד בחודש, Pro ב־$17 שנתי.</dd></div>
+  <div><dt>אקדמי חינם לגמרי: Semantic Scholar, 49/70</dt><dd>240 מיליון מאמרים, API חינם, בלי תשלום.</dd></div>
+  </dl>
+  <h3>מה הדירוגים הטכניים מראים?</h3>
+  <dl class="hw">
+  <div><dt>DeepResearch Bench: Claude Opus 4.6, 55.3%</dt><dd>איכות מחקר גולמית של מודל. Sonnet 4.6 אחריו, GPT-5.5 שלישי.</dd></div>
+  <div><dt>DeepSearchQA: Gemini 4 Neon, 88.78%</dt><dd>חיפוש עמוק ושאלות מרובות שלבים.</dd></div>
+  <div><dt>DRACO: Claude Opus 5, 88.6%</dt><dd>דיוק, שלמות ואובייקטיביות. במוצרים: Perplexity + Opus עם 70.5%.</dd></div>
+  <div><dt>BenchLM חיפוש ומחקר: GPT-6.3 Astra, 93.0</dt><dd>חיפוש ומחקר ברשת.</dd></div>
+  </dl>
+  <h3>איך בוחרים?</h3>
+  <ol class="hs"><li>תקציב ודוח מקיף: ChatGPT Deep Research.</li><li>מחקר חינמי איכותי: Gemini Deep Research.</li><li>אקדמי: Elicit, בחינם Semantic Scholar.</li><li>המסמכים שלך: Gemini Notebook.</li><li>תשובה מהירה עם מקורות: Perplexity.</li></ol>
+  <p class="rn">הציונים מדירוגים שפורסמו בדצמבר 2026, בעיקר The Benchmark Lab. מחירים ומכסות משתנים, בדקו בעמוד הרשמי לפני רכישה.</p>
+</section>`}
 function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===id));
     document.querySelectorAll("#rlist .rk").forEach(a=>a.hidden=!(id==="all"||a.dataset.id===id))};
   $("#rseg").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.r)};
