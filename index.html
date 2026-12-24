@@ -602,6 +602,7 @@ body.locked{overflow:hidden}
 window.addEventListener("error",function(e){try{var t=document.getElementById("toast");if(t){t.textContent="שגיאה: "+(e.message||e.type);t.classList.add("on")}document.title="ERR: "+(e.message||"")}catch(_){}});
 window.addEventListener("load",function(){try{if(typeof drawSeg==="function")drawSeg()}catch(e){}try{if(typeof drawCompanies==="function")drawCompanies()}catch(e){}try{if(typeof render==="function")render()}catch(e){}try{if(typeof route==="function")route()}catch(e){}});
 window.addEventListener("hashchange",function(){try{if(typeof route==="function")route()}catch(e){}});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(r){r.update()}).catch(function(){})}
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -943,7 +944,7 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
     document.querySelectorAll("#rlist .rk").forEach(a=>a.hidden=!(id==="all"||a.dataset.id===id))};
   $("#rseg").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.r)};
   document.querySelectorAll(".qrow").forEach(b=>b.onclick=()=>{show(b.dataset.go);const el=$("#rk-"+b.dataset.go);
-    el.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})})}
+    el.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})});
   (function(){
     var cats=[["יכולת כללית",40],["סוכנים",35],["עבודה מקצועית",25]];
     var models=[
@@ -997,6 +998,7 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
     document.getElementById("rankHelpClose").onclick=function(){dlg.close()};
     render();
   })();
+}
 
 function savedHTML(){
   const L=SAVED.map(id=>byId[id]);
