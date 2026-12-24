@@ -648,7 +648,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");
 function tile(t,big){
   if(t.logo&&LOGO[t.logo]){const L=LOGO[t.logo];return `<span class="lt logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#${L.hex}"><path d="${L.path}"/></svg></span>`}
   if(t.word) return `<span class="lt word" aria-hidden="true">${esc(t.word)}</span>`;
-  return `<span class="ci c-${t.cat||"chat"}" aria-hidden="true">${IC[t.cat||"chat"]}</span>`;
+  return `<span class="ci c-${t.cat||"chat"}" aria-hidden="true">${IC[t.cat]||IC.chat}</span>`;
 }
 const freeTag=t=>t.free==="yes"?`<span class="ft yes">חינם</span>`:t.free==="partial"?`<span class="ft part">חלקית בחינם</span>`:"";
 const rowHTML=t=>`<a class="row" href="#/tool/${t.id}">${tile(t)}<span class="tx"><b><bdi>${esc(t.name)}</bdi>${isSaved(t.id)?'<i class="star" aria-label="שמור">★</i>':""}</b><span>${bidi(t.line)}</span><span class="tags">${freeTag(t)}${t.alert?'<span class="ft al">שים לב</span>':""}${t.deep?'<span class="ft dg">מדריך מלא</span>':""}</span></span><span class="chev"></span></a>`;
@@ -1012,7 +1012,7 @@ function quizHTML(){
   const Q=[["goal","מה אתה רוצה לעשות?",[["write","לכתוב, ללמוד, לחשוב"],["code","לבנות אתר או קוד"],["media","ליצור תמונות או וידאו"],["tasks","שמישהו יעשה משימות בשבילי"],["research","מחקר עם מקורות"],["news","חדשות וטרנדים עכשיו"]]],
            ["free","חשוב לך שיהיה חינם?",[["yes","כן, רק חינם"],["no","לא חייב"]]],
            ["eco","איפה רוב העבודה שלך?",[["google","גוגל (Gmail, Drive)"],["ms","מיקרוסופט (Word, Excel)"],["any","לא משנה"]]]];
-  return `<div class="ph"><p class="eyebrow">3 שאלות, 20 שניות</p><h1>מה מתאים לי?</h1><p class="lead">תענה, ונמליץ על כלי אחד ועוד שתי חלופות.</p></div>
+  return `<div class="ph"><p class="eyebrow">3 שאלות, 20 שניות</p><h1>מה מתאים לי?</h1><p class="lead">תענה, ונמליץ על כלי אחד וחלופות.</p></div>
   <form id="quiz">${Q.map(([k,h,opts],qi)=>`<fieldset class="qf glass"><legend><span class="qn">${qi+1}</span>${h}</legend><div class="qo">${opts.map(([v,l],i)=>`<label><input type="radio" name="${k}" value="${v}" ${i===0&&k!=="goal"?"checked":""}><span>${esc(l)}</span></label>`).join("")}</div></fieldset>`).join("")}
   <p class="qerr" id="qerr" hidden>בחר מה אתה רוצה לעשות</p>
   <button type="submit" class="primary">תראה לי מה מתאים</button></form><div id="qres" aria-live="polite"></div>`;
