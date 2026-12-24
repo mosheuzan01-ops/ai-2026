@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mosheuzan01-ops.github.io/ai-2026/sitemap.xml
