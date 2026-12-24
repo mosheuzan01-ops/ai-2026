@@ -894,6 +894,41 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
   <tr><td>6</td><td>Claude Opus 5.5 / Gemini 4 Carbon</td><td>55 ב־AA, Carbon הכי אמין</td></tr>
   </tbody></table></div>
   <p class="rn">הערה על Claude: Sonnet 5.5 עצמו דיווח שהידע המובנה שלו עד יוני 2026, שהוא עלול לטעות, ושהמחירים המדויקים לא ידועים לו. לכן באתר המחירים והדירוגים באים מהמקורות החיצוניים, לא מהמודל על עצמו.</p>
+
+  <h3>מעבדת הדירוג שלנו: בחר מה חשוב לך</h3>
+  <p class="rn">אין מנצח אחד. כל דירוג מודד דבר אחר, לכן בנינו ממוצע משלנו משלושה מקורות עצמאיים, ואתם קובעים את המשקלים. הזיזו סליידר והדירוג מתחשב מחדש מיד.</p>
+  <style>
+  .ranklab{position:relative;border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:16px;margin:14px 0}
+  .ranklab .q{position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font-size:16px;cursor:pointer}
+  .ranklab label{display:block;margin:10px 0 2px}
+  .ranklab input[type=range]{width:100%;accent-color:#f5c518}
+  .ranklab .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .ranklab .filters label{display:flex;gap:6px;align-items:center;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:8px 12px;cursor:pointer;margin:0}
+  .ranklab .filters input{accent-color:#f5c518;width:18px;height:18px}
+  .ranklab .row{border:1px solid rgba(128,128,128,.3);border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .ranklab .score{font-size:32px;font-weight:800}
+  .ranklab .cats{opacity:.75;font-size:13px}
+  .ranklab dialog{max-width:min(92vw,560px);border-radius:16px;border:1px solid rgba(128,128,128,.4);padding:20px;line-height:1.7}
+  </style>
+  <div class="ranklab" id="rankLab">
+    <button class="q" id="rankHelpBtn" aria-label="איך חישבנו את הדירוג">?</button>
+    <div id="rankSliders"></div>
+    <div class="filters">
+      <label><input type="checkbox" id="rankOnlyTop"> רק שלושת הראשונים</label>
+      <label><input type="checkbox" id="rankShowRaw"> הצג ציוני מקור</label>
+    </div>
+    <div id="rankRows" aria-live="polite"></div>
+    <p class="rn">נתונים: Artificial Analysis, Arena Agent ו־Vals, נבדקו 21–24 בדצמבר 2026. כיסוי מלא לשבעת המודלים. רמות המאמץ אינן אחידות בין המקורות, לכן זה דירוג תמונה, לא הכרעה מדעית.</p>
+    <dialog id="rankHelp">
+      <h4>איך חישבנו?</h4>
+      <p>כל מקור מנורמל בנפרד לציון תקן: 50 הוא הממוצע של שבעת המודלים, וכל 10 נקודות הן סטיית תקן אחת. כך לא ממצעים נקודות Elo עם אחוזים.</p>
+      <p>הציון הכללי הוא ממוצע משוקלל לפי הסליידרים. ברירת המחדל: יכולת 40%, סוכנים 35%, עבודה מקצועית 25%.</p>
+      <p>חסר נתון אינו אפס. מודל עם פחות מ־60% כיסוי לא נכנס לדירוג ראשי. מחיר ומהירות אינם בציון, הם שייכים לתמורה למחיר. פער קטן מטווח הטעות הוא תיקו מעשי.</p>
+      <p>מקורות: Artificial Analysis Intelligence Index v5.1, Arena Agent, Vals Index. עודכן 24.12.2026.</p>
+      <button id="rankHelpClose">סגור</button>
+    </dialog>
+  </div>
+
   <h3>וידאו מרובה־מודלים: מה מתאים למי</h3>
   <div class="tw"><table class="cmp"><thead><tr><th>צורך</th><th>בחירה</th><th>למה</th></tr></thead><tbody>
   <tr><td>אתרים וצ׳אט</td><td>ChatHub Unlimited / Abacus</td><td>Fable, Astra ו־Gemini יחד</td></tr>
@@ -918,6 +953,59 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
   $("#rseg").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.r)};
   document.querySelectorAll(".qrow").forEach(b=>b.onclick=()=>{show(b.dataset.go);const el=$("#rk-"+b.dataset.go);
     el.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})})}
+  (function(){
+    var cats=[["יכולת כללית",40],["סוכנים",35],["עבודה מקצועית",25]];
+    var models=[
+      ["Claude Fable 5.2",62,1449,70.35],
+      ["GPT-6.3 Astra",61,1395,71.74],
+      ["Claude Opus 5.6",65,1365,70.03],
+      ["Gemini 4 Neon",59,1336,69.76],
+      ["Claude Sonnet 5.6",59,1341,68.28],
+      ["Gemini 4 Carbon",55,1314,69.27],
+      ["Claude Opus 5.5",55,1388,68.60]
+    ];
+    var weights=cats.map(function(c){return c[1]});
+    var norm=models.map(function(m){return [m[0],0,0,0]});
+    for(var j=1;j<=3;j++){
+      var vals=models.map(function(m){return m[j]});
+      var mean=vals.reduce(function(a,b){return a+b},0)/vals.length;
+      var sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/vals.length)||1;
+      models.forEach(function(m,i){norm[i][j]=50+10*(m[j]-mean)/sd});
+    }
+    var sliders=document.getElementById("rankSliders");
+    var rows=document.getElementById("rankRows");
+    function render(){
+      sliders.innerHTML="";
+      cats.forEach(function(cat,i){
+        var lab=document.createElement("label");
+        lab.textContent=cat[0]+" · "+weights[i]+"%";
+        var r=document.createElement("input");
+        r.type="range";r.min=0;r.max=80;r.value=weights[i];
+        r.setAttribute("aria-label",cat[0]);
+        r.oninput=function(){weights[i]=+r.value;render()};
+        sliders.appendChild(lab);sliders.appendChild(r);
+      });
+      var total=weights.reduce(function(a,b){return a+b},0)||1;
+      var scored=norm.map(function(m,i){
+        return {name:m[0],raw:models[i],cats:[m[1],m[2],m[3]],
+          score:(m[1]*weights[0]+m[2]*weights[1]+m[3]*weights[2])/total};
+      }).sort(function(a,b){return b.score-a.score});
+      if(document.getElementById("rankOnlyTop").checked)scored=scored.slice(0,3);
+      var raw=document.getElementById("rankShowRaw").checked;
+      rows.innerHTML=scored.map(function(m,i){
+        var detail=raw
+          ? "AA "+m.raw[1]+" · Arena Agent "+m.raw[2]+" · Vals "+m.raw[3]+"%"
+          : "יכולת "+Math.round(m.cats[0])+" · סוכנים "+Math.round(m.cats[1])+" · מקצועי "+Math.round(m.cats[2]);
+        return '<div class="row"><div><b>'+(i+1)+". "+m.name+'</b><div class="cats">'+detail+'</div></div><div class="score">'+m.score.toFixed(1)+"</div></div>";
+      }).join("");
+    }
+    document.getElementById("rankOnlyTop").onchange=render;
+    document.getElementById("rankShowRaw").onchange=render;
+    var dlg=document.getElementById("rankHelp");
+    document.getElementById("rankHelpBtn").onclick=function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+    document.getElementById("rankHelpClose").onclick=function(){dlg.close()};
+    render();
+  })();
 
 function savedHTML(){
   const L=SAVED.map(id=>byId[id]);
