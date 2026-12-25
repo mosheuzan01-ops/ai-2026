@@ -782,16 +782,16 @@ function rankHTML(){
   <p class="lead">קודם תבחר משימה. אחר כך תראה מי מוביל, למה, ומתי כדאי לבחור במישהו אחר.</p></div>
   <style>
   .hubnav{position:sticky;top:64px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-  .hubnav a{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit;background:var(--surf2)}
+  .hubnav a,.hubnav button{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.35);text-decoration:none;color:inherit;background:var(--bg,#111);font:inherit;cursor:pointer}
   .wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
   .win{border:1px solid rgba(128,128,128,.3);border-radius:16px;padding:14px;text-align:start;background:var(--surf2);color:inherit;cursor:pointer}
   .win b{display:block;font-size:17px;margin:6px 0 2px}.win small{opacity:.75}
   .win .medal{font-size:22px}
   </style>
-  <nav class="hubnav" aria-label="מדורי הדירוג"><a href="#wins">🏆 מנצחים לפי משימה</a><a href="#rankLab">🧪 מעבדת דירוג</a><a href="#prices">💰 מחירים</a><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a></nav>
+  <nav class="hubnav" aria-label="מדורי הדירוג"><button type="button" data-scroll="wins">🏆 מנצחים לפי משימה</button><button type="button" data-scroll="rankLab">🧪 מעבדת דירוג</button><button type="button" data-scroll="prices">💰 מחירים</button><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a></nav>
   <section id="wins" aria-labelledby="winsh"><h2 id="winsh">מי הכי טוב במה?</h2>
   <div class="wins">${QUICK.map(([task,who,short,id])=>`<button type="button" class="win" data-r="${id}"><span class="medal">🏆</span><small>${esc(task)}</small><b><bdi>${esc(who)}</bdi></b><small>${bidi(short)}</small></button>`).join("")}
-  <a class="win" href="#prices" style="text-decoration:none"><span class="medal">💰</span><small>הכי משתלם בתשלום</small><b>Abacus / ChatHub</b><small>מ־$10 לחודש, פירוט במחירים</small></a>
+  <button type="button" class="win" data-scroll="prices"><span class="medal">💰</span><small>הכי משתלם בתשלום</small><b>Abacus / ChatHub</b><small>מ־$10 לחודש, פירוט במחירים</small></button>
   <a class="win" href="#/free" style="text-decoration:none"><span class="medal">🆓</span><small>הכי טוב בחינם</small><b>Gemini / Perplexity</b><small>בלי לשלם שקל</small></a></div></section>
   <section class="qk glass" aria-labelledby="qkh"><h2 id="qkh">בחירה מהירה</h2>
     <ul>${QUICK.map(([task,who,short,id])=>`<li><button type="button" class="qrow" data-go="${id}"><span class="qt">${esc(task)}</span><span class="qw"><b><bdi>${esc(who)}</bdi></b><small>${bidi(short)}</small></span><span class="chev"></span></button></li>`).join("")}</ul>
@@ -981,6 +981,7 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
 function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===id));
     document.querySelectorAll("#rlist .rk").forEach(a=>a.hidden=!(id==="all"||a.dataset.id===id))};
   $("#rseg").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.r)};
+  document.querySelectorAll("[data-scroll]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.scroll);if(el)el.scrollIntoView({behavior:"smooth"})});
   document.querySelectorAll(".win[data-r]").forEach(b=>b.onclick=()=>{show(b.dataset.r);const el=document.getElementById("rk-"+b.dataset.r);if(el)el.scrollIntoView({behavior:"smooth"})});
   document.querySelectorAll(".qrow").forEach(b=>b.onclick=()=>{show(b.dataset.go);const el=$("#rk-"+b.dataset.go);
     el.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});el.setAttribute("tabindex","-1");el.focus({preventScroll:true})});
