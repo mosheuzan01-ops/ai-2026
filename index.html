@@ -1155,7 +1155,7 @@ let lastScroll=0,fromHome=false;
 function show(view){["home","tool"].forEach(v=>$("#"+v).hidden=v!==view);document.body.classList.toggle("on-tool",view!=="home")}
 function route(){
   closeSheet();
-  const h=location.hash;const m=h.match(/^#\/(tool|rank|saved|quiz|compare|news|glossary|table|free)(?:\/([\w-]+))?(?:\?(.*))?$/);
+  const h=location.hash;const m=h.match(/^#\/(tool|rank|saved|quiz|compare|news|glossary|table|free|prices)(?:\/([\w-]+))?(?:\?(.*))?$/);
   if(m){
     if(!$("#home").hidden){lastScroll=scrollY;fromHome=true}
     const [,kind,id,qs]=m;let title="",tab=kind==="rank"?"rank":kind==="saved"?"saved":"tools";
