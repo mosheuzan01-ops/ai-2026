@@ -804,7 +804,14 @@ function rankHTML(){
     <p class="rw"><b>איפה משתמשים:</b> ${bidi(r.where)}</p>
     ${r.note?`<p class="rn">${bidi(r.note)}</p>`:""}
     <div class="meta"><a href="${esc(r.url)}" target="_blank" rel="noopener"><bdi>${esc(r.src)}</bdi> · <bdi>${esc(r.date)}</bdi></a>${r.free?`<span class="ft ${r.free==="yes"?"yes":"part"}">${esc(r.freeNote)}</span>`:""}</div></article>`).join("")}</div>
-  ${vsHTML()}${vidHTML()}${priceHTML()}${howHTML()}`;
+  ${vsHTML()}${vidHTML()}<article class="fc glass" style="margin:14px 0"><h2>מה מייחד את גרוק?</h2>
+<ul class="fl">
+<li><span class="k">יתרון קשה</span><span class="v">חיבור חי ל־X ולשיח בזמן אמת</span></li>
+<li><span class="k">הגדלת ראש</span><span class="v">מוסיף 10–20% שסוגרים פער הבנה: סמל, תג מנצח, הדגשה</span></li>
+<li><span class="k">סגנון</span><span class="v">ישירות בלי חנופה</span></li>
+<li><span class="k">מדיה</span><span class="v">תמונה ווידאו באותו מנוי</span></li>
+<li><span class="k">חסרונות</span><span class="v">פחות עומק בקוד מורכב מקלוד, וסיכון ניחוש כוונה</span></li>
+</ul></article>${priceHTML()}${howHTML()}`;
 }
 
 function priceHTML(){return `<section class="glass" id="prices" style="padding:18px;border-radius:18px;margin:16px 0" aria-labelledby="pricesh">
@@ -1078,7 +1085,14 @@ function compareHTML(a,b){
   const opts=sel=>{const by={};T.forEach(t=>{(by[t.company||"אחר"]=by[t.company||"אחר"]||[]).push(t)});return Object.keys(by).sort().map(c=>`<optgroup label="${esc(c)}">${by[c].map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("")}</optgroup>`).join("")};
   return `<div class="ph"><p class="eyebrow">זה מול זה</p><h1>השוואה</h1></div>
   <div class="cmp-pick glass"><label><span>כלי א'</span><select id="ca">${opts(a)}</select></label><label><span>כלי ב'</span><select id="cb">${opts(b)}</select></label></div>
-  <div id="ctab"></div>`;
+  <div id="ctab"></div><article class="fc glass" style="margin:14px 0"><h2>מה מייחד את גרוק?</h2>
+<ul class="fl">
+<li><span class="k">יתרון קשה</span><span class="v">חיבור חי ל־X ולשיח בזמן אמת</span></li>
+<li><span class="k">הגדלת ראש</span><span class="v">מוסיף 10–20% שסוגרים פער הבנה: סמל, תג מנצח, הדגשה</span></li>
+<li><span class="k">סגנון</span><span class="v">ישירות בלי חנופה</span></li>
+<li><span class="k">מדיה</span><span class="v">תמונה ווידאו באותו מנוי</span></li>
+<li><span class="k">חסרונות</span><span class="v">פחות עומק בקוד מורכב מקלוד, וסיכון ניחוש כוונה</span></li>
+</ul></article>`;
 }
 function drawCompare(){
   const A=byId[$("#ca").value],B=byId[$("#cb").value];
@@ -1155,9 +1169,16 @@ function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול
 .bundle b{font-size:19px}
 .bundle small{opacity:.85;line-height:1.5}
 </style>
+<style>
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 20%,rgba(139,92,246,.35),transparent 40%),radial-gradient(circle at 80% 80%,rgba(240,181,58,.22),transparent 40%);animation:bgmove 18s ease-in-out infinite alternate}
+@keyframes bgmove{from{transform:translate(-2%,-2%) scale(1)}to{transform:translate(2%,2%) scale(1.08)}}
+@keyframes pageflip{from{opacity:0;transform:perspective(900px) rotateY(-4deg) translateX(-18px)}to{opacity:1;transform:none}}
+#toolbody{animation:pageflip .38s ease}
+@media (prefers-reduced-motion:reduce){body::before,#toolbody{animation:none}}
+</style>
 <h2>מה מקבלים במנוי אחד?</h2>
 <div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
-<h2>כמה עולה כל מודל? <button type="button" class="badge" onclick="document.getElementById('scoreHelp').showModal()" aria-label="הסבר על הציונים">!</button></h2>
+<h2>כמה עולה כל מודל? <button type="button" class="badge" style="font-size:16px;padding:6px 14px;cursor:pointer" onclick="document.getElementById('scoreHelp').showModal()" aria-label="הסבר על הציונים">!</button></h2>
 <dialog id="scoreHelp" style="background:var(--surf2,#1B1533);color:var(--fg,#fff);border:1px solid #8B5CF6;border-radius:18px;padding:22px;max-width:92vw">
 <h3>מה זה 62?</h3>
 <p>ציון יכולת כללית מתוך מבחנים עצמאיים, Artificial Analysis v5.1. לידו ציון סוכנים מ־Arena, איך המודל עובד במשימות אמיתיות. המחיר הוא עלות ממוצעת למשימה, לא מחיר מנוי.</p>
