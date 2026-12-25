@@ -1148,6 +1148,9 @@ function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול
 .tw tr:nth-child(even) td{background:rgba(127,127,127,.07)}
 .tw tr:hover td{background:rgba(240,181,58,.08)}
 .tw td:first-child{font-weight:700;white-space:nowrap}
+.tw th{color:#C4B5FD}
+.micon{display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(139,92,246,.18);margin-inline-end:8px;font-size:18px;vertical-align:middle}
+.badge{display:inline-block;background:linear-gradient(90deg,#8B5CF6,#C4B5FD);color:#17102B;font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px;margin-inline-start:6px}
 .bundle{display:flex;flex-direction:column;gap:6px;padding:16px;text-align:right}
 .bundle b{font-size:19px}
 .bundle small{opacity:.85;line-height:1.5}
@@ -1156,7 +1159,7 @@ function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול
 <div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
 <h2>כמה עולה כל מודל?</h2>
 <div class="tw"><table class="cmp"><thead><tr><th>מודל</th><th>ציון</th><th>מחיר</th><th>למי</th></tr></thead><tbody>
-${MODEL_PRICES.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}
+${MODEL_PRICES.map((r,i)=>{const icons=["✳️","◎","✳️","✦","✳️","🎬","🎬","▶️"];return `<tr><td><span class="micon">${icons[i]||"🤖"}</span>${esc(r[0])}${i===0?`<span class="badge">👑 הכי חזק, הכי יקר</span>`:""}</td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:right;font-weight:800">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}
 </tbody></table></div>
 <p class="rn">מקורות: Artificial Analysis, Arena Agent ומחירי API רשמיים, נבדקו 21–25.12.2026. עלות קליפ מוצלח בוידאו היא כ־3 ניסיונות. <a href="#/compare">⚖️ השווה מנוי מול מנוי או מודל מול מודל</a> · <a href="#/rank">🏆 מי הכי טוב במה</a></p>`}
 const PAGES={prices:[pricesHTML,null,"מחירים והשוואת מנויים"],table:[tableHTML,bindTable,"טבלת הכלים"],free:[freeHTML,null,"מי הכי טוב בחינם"],rank:[rankHTML,bindRank,"מי הכי טוב במה"],saved:[savedHTML,null,"השמורים שלי"],quiz:[quizHTML,bindQuiz,"מה מתאים לי"],
