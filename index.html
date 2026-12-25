@@ -1157,7 +1157,12 @@ function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול
 </style>
 <h2>מה מקבלים במנוי אחד?</h2>
 <div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
-<h2>כמה עולה כל מודל?</h2>
+<h2>כמה עולה כל מודל? <button type="button" class="badge" onclick="document.getElementById('scoreHelp').showModal()" aria-label="הסבר על הציונים">!</button></h2>
+<dialog id="scoreHelp" style="background:var(--surf2,#1B1533);color:var(--fg,#fff);border:1px solid #8B5CF6;border-radius:18px;padding:22px;max-width:92vw">
+<h3>מה זה 62?</h3>
+<p>ציון יכולת כללית מתוך מבחנים עצמאיים, Artificial Analysis v5.1. לידו ציון סוכנים מ־Arena, איך המודל עובד במשימות אמיתיות. המחיר הוא עלות ממוצעת למשימה, לא מחיר מנוי.</p>
+<p><a href="#/rank">🏆 לסיכום המלא במסך הדירוגים</a></p>
+<button type="button" onclick="document.getElementById('scoreHelp').close()">הבנתי</button></dialog>
 <div class="tw"><table class="cmp"><thead><tr><th>מודל</th><th>ציון</th><th>מחיר</th><th>למי</th></tr></thead><tbody>
 ${MODEL_PRICES.map((r,i)=>{const icons=["✳️","◎","✳️","✦","✳️","🎬","🎬","▶️"];return `<tr><td><span class="micon">${icons[i]||"🤖"}</span>${esc(r[0])}${i===0?`<span class="badge">👑 הכי חזק, הכי יקר</span>`:""}</td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:right;font-weight:800">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}
 </tbody></table></div>
