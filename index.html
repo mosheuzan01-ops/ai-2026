@@ -1140,6 +1140,18 @@ function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול
 .hero h1{background:linear-gradient(90deg,currentColor,#F0B53A,currentColor);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:shine 6s linear infinite}
 @media (prefers-reduced-motion:reduce){.bundle,.hero h1{animation:none}}
 </style>
+<style>
+.tw{overflow-x:auto;border:1px solid var(--line,#333);border-radius:16px;margin:14px 0}
+.tw table{width:100%;border-collapse:collapse;font-size:15px}
+.tw th{background:rgba(240,181,58,.16);text-align:right;padding:12px 14px;font-weight:800;border-bottom:2px solid rgba(240,181,58,.5);white-space:nowrap}
+.tw td{padding:11px 14px;border-bottom:1px solid var(--line,#333);vertical-align:top;line-height:1.45}
+.tw tr:nth-child(even) td{background:rgba(127,127,127,.07)}
+.tw tr:hover td{background:rgba(240,181,58,.08)}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.bundle{display:flex;flex-direction:column;gap:6px;padding:16px;text-align:right}
+.bundle b{font-size:19px}
+.bundle small{opacity:.85;line-height:1.5}
+</style>
 <h2>מה מקבלים במנוי אחד?</h2>
 <div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
 <h2>כמה עולה כל מודל?</h2>
