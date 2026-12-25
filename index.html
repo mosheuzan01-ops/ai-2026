@@ -788,7 +788,7 @@ function rankHTML(){
   .win b{display:block;font-size:17px;margin:6px 0 2px}.win small{opacity:.75}
   .win .medal{font-size:22px}
   </style>
-  <nav class="hubnav" aria-label="מדורי הדירוג"><button type="button" data-scroll="wins">🏆 מנצחים לפי משימה</button><button type="button" data-scroll="rankLab">🧪 מעבדת דירוג</button><button type="button" data-scroll="prices">💰 מחירים</button><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a></nav>
+  <nav class="hubnav" aria-label="מדורי הדירוג"><button type="button" data-scroll="wins">🏆 מנצחים לפי משימה</button><button type="button" data-scroll="rankLab">🧪 מעבדת דירוג</button><a href="#/prices">💰 מחירים</a><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a></nav>
   <section id="wins" aria-labelledby="winsh"><h2 id="winsh">מי הכי טוב במה?</h2>
   <div class="wins">${QUICK.map(([task,who,short,id])=>`<button type="button" class="win" data-r="${id}"><span class="medal">🏆</span><small>${esc(task)}</small><b><bdi>${esc(who)}</bdi></b><small>${bidi(short)}</small></button>`).join("")}
   <button type="button" class="win" data-scroll="prices"><span class="medal">💰</span><small>הכי משתלם בתשלום</small><b>Abacus / ChatHub</b><small>מ־$10 לחודש, פירוט במחירים</small></button>
@@ -1075,7 +1075,7 @@ function bindQuiz(){$("#quiz").onsubmit=e=>{e.preventDefault();const f=new FormD
   $("#qres").scrollIntoView({behavior:smooth(),block:"start"})}}
 
 function compareHTML(a,b){
-  const opts=sel=>T.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("");
+  const opts=sel=>{const by={};T.forEach(t=>{(by[t.company||"אחר"]=by[t.company||"אחר"]||[]).push(t)});return Object.keys(by).sort().map(c=>`<optgroup label="${esc(c)}">${by[c].map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("")}</optgroup>`).join("")};
   return `<div class="ph"><p class="eyebrow">זה מול זה</p><h1>השוואה</h1></div>
   <div class="cmp-pick glass"><label><span>כלי א'</span><select id="ca">${opts(a)}</select></label><label><span>כלי ב'</span><select id="cb">${opts(b)}</select></label></div>
   <div id="ctab"></div>`;
@@ -1115,7 +1115,39 @@ function freeHTML(){return `<div class="ph"><p class="eyebrow">בלי לשלם �
    ${c.note?`<p class="rn">${bidi(c.note)}</p>`:""}
    <details class="fsrc"><summary>מקורות (<bdi>${c.sources.length}</bdi>)</summary><ul>${c.sources.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ul></details></article>`).join("")}
   <p class="tiny">נבדק: <bdi>${CHECKED}</bdi>. מגבלות של גרסאות חינמיות משתנות לעיתים קרובות ולא תמיד מתפרסמות.</p>`}
-const PAGES={table:[tableHTML,bindTable,"טבלת הכלים"],free:[freeHTML,null,"מי הכי טוב בחינם"],rank:[rankHTML,bindRank,"מי הכי טוב במה"],saved:[savedHTML,null,"השמורים שלי"],quiz:[quizHTML,bindQuiz,"מה מתאים לי"],
+
+const BUNDLES=[
+["Anthropic","Claude Pro $20 / Max $100","צ'אט Claude, Claude Code, Duet וסוכנים במנוי אחד","claude"],
+["OpenAI","ChatGPT Plus $20 / Pro $100","ChatGPT, Codex וסוכנים במנוי אחד","chatgpt"],
+["Google","AI Plus $4.99 / AI Pro $19.99","Gemini, Flow, NotebookLM ואחסון במנוי אחד","gemini"],
+["ChatHub","Unlimited $24.99 שנתי","Fable, Astra, Gemini ווידאו במקום אחד","chathub"],
+["Abacus","ChatLLM $10","שלושת הגדולים בטקסט וקוד בזול","abacus"]];
+const MODEL_PRICES=[
+["Claude Fable 5.2","יכולת 62 · סוכנים 1,449","$32.63 למשימה","הכי חזק, הכי יקר"],
+["GPT-6.3 Astra","יכולת 61 · סוכנים 1,395","$8.06 למשימה","איזון מצוין"],
+["Claude Opus 5.6","יכולת 65 · סוכנים 1,365","$11.56 למשימה","שיא במבחנים"],
+["Gemini 4 Neon","יכולת 59","$7.52 למשימה","הכי משתלם בצמרת"],
+["Claude Sonnet 5.6","יכולת 59","$7.89 למשימה","מהיר וזול יחסית"],
+["Seedance 2.6 וידאו","720p","$0.253 לשנייה API","וידאו איכותי"],
+["Kling 4.5 וידאו","1080p","$0.246 לשנייה API","אקשן ארוך"],
+["Muse Video 2","720p","$0.08 לשנייה API","זול לעריכה"]];
+function pricesHTML(){return `<div class="ph"><p class="eyebrow">מנוי מול מודל, בלי הפתעות</p><h1>מחירים והשוואת מנויים</h1>
+<p class="lead">קודם בוחרים חברה ומנוי, אחר כך מודל. המחיר האמיתי הוא עלות למשימה מוצלחת.</p></div>
+<style>
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.bundle{animation:floaty 5s ease-in-out infinite}
+.hero h1{background:linear-gradient(90deg,currentColor,#F0B53A,currentColor);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:shine 6s linear infinite}
+@media (prefers-reduced-motion:reduce){.bundle,.hero h1{animation:none}}
+</style>
+<h2>מה מקבלים במנוי אחד?</h2>
+<div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
+<h2>כמה עולה כל מודל?</h2>
+<div class="tw"><table class="cmp"><thead><tr><th>מודל</th><th>ציון</th><th>מחיר</th><th>למי</th></tr></thead><tbody>
+${MODEL_PRICES.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}
+</tbody></table></div>
+<p class="rn">מקורות: Artificial Analysis, Arena Agent ומחירי API רשמיים, נבדקו 21–25.12.2026. עלות קליפ מוצלח בוידאו היא כ־3 ניסיונות. <a href="#/compare">⚖️ השווה מנוי מול מנוי או מודל מול מודל</a> · <a href="#/rank">🏆 מי הכי טוב במה</a></p>`}
+const PAGES={prices:[pricesHTML,null,"מחירים והשוואת מנויים"],table:[tableHTML,bindTable,"טבלת הכלים"],free:[freeHTML,null,"מי הכי טוב בחינם"],rank:[rankHTML,bindRank,"מי הכי טוב במה"],saved:[savedHTML,null,"השמורים שלי"],quiz:[quizHTML,bindQuiz,"מה מתאים לי"],
   compare:[null,null,"השוואה"],news:[newsHTML,null,"מה חדש"],glossary:[glossHTML,null,"מילון מונחים"]};
 
 /* router */
