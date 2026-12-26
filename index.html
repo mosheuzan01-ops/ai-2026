@@ -939,7 +939,7 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
   <p class="rn">הערה על Claude: Sonnet 5.5 עצמו דיווח שהידע המובנה שלו עד יוני 2026, שהוא עלול לטעות, ושהמחירים המדויקים לא ידועים לו. לכן באתר המחירים והדירוגים באים מהמקורות החיצוניים, לא מהמודל על עצמו.</p>
 
   <h3>מעבדת הדירוג שלנו: בחר מה חשוב לך</h3>
-  <p class="rn">אין מנצח אחד. כל דירוג מודד דבר אחר, לכן בנינו ממוצע משלנו משלושה מקורות עצמאיים, ואתם קובעים את המשקלים. הזיזו סליידר והדירוג מתחשב מחדש מיד.</p>
+  <p class="rn">אין מנצח אחד. כל דירוג מודד דבר אחר, לכן בנינו ממוצע משלנו משלושה מקורות עצמאיים, ואתם קובעים את המשקלים. כתבו אחוזים או לחצו על החצים והדירוג מתחשב מחדש מיד.</p>
   <style>
   .ranklab{position:relative;border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:16px;margin:14px 0}
   .ranklab .q{position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font-size:16px;cursor:pointer}
@@ -1031,7 +1031,15 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
         r.type="number";r.min=0;r.max=100;r.step=5;r.value=weights[i];r.style.cssText="width:90px;font-size:20px;font-weight:800;padding:10px;border-radius:12px;text-align:center;margin:6px 0 16px";
         r.setAttribute("aria-label",cat[0]);
         r.oninput=function(){weights[i]=+r.value;render()};
-        sliders.appendChild(lab);sliders.appendChild(r);
+        sliders.appendChild(lab);
+        var wrap=document.createElement("div");wrap.style.cssText="display:flex;align-items:center;gap:10px";
+        var minus=document.createElement("button");minus.type="button";minus.textContent="◀";minus.setAttribute("aria-label","פחות אחוזים");minus.style.cssText="font-size:22px;padding:10px 16px;border-radius:12px";
+        var plus=document.createElement("button");plus.type="button";plus.textContent="▶";plus.setAttribute("aria-label","יותר אחוזים");plus.style.cssText="font-size:22px;padding:10px 16px;border-radius:12px";
+        minus.onclick=function(){weights[i]=Math.max(0,weights[i]-5);render()};
+        plus.onclick=function(){weights[i]=Math.min(100,weights[i]+5);render()};
+        wrap.appendChild(minus);wrap.appendChild(r);wrap.appendChild(plus);
+        var pct=document.createElement("span");pct.textContent="%";pct.style.cssText="font-size:20px;font-weight:800";wrap.appendChild(pct);
+        sliders.appendChild(wrap);
       });
       var total=weights.reduce(function(a,b){return a+b},0)||1;
       var scored=norm.map(function(m,i){
@@ -1258,5 +1266,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventL
  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 }
 </style>
+<button id="bmBtn" aria-label="סימניות" style="position:fixed;top:76px;inset-inline-start:12px;z-index:60;width:52px;height:52px;border-radius:50%;background:#2A2350;color:#fff;font-size:24px;border:1px solid rgba(255,255,255,.25)">☰</button>
+<nav id="bmMenu" hidden style="position:fixed;top:136px;inset-inline-start:12px;z-index:60;background:#17102B;color:#fff;border:1px solid #8B5CF6;border-radius:16px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);line-height:2.1">
+<a href="#/rank">🏆 מי הכי טוב</a><br><a href="#/prices">💰 מחירים</a><br><a href="#/compare">⚖️ השוואה</a><br><a href="#/free">🆓 חינם</a><br><a href="#/news">📰 חדשות</a><br><a href="#/glossary">📖 מילון</a><br><a href="#/quiz">🎯 מה מתאים לי</a><br><a href="#/table">📋 טבלת הכלים</a><br><a href="#/saved">⭐ שמורים</a>
+</nav>
+<script>document.getElementById("bmBtn").onclick=function(){var m=document.getElementById("bmMenu");m.hidden=!m.hidden};document.getElementById("bmMenu").onclick=function(){this.hidden=true};</script>
 </body>
 </html>
