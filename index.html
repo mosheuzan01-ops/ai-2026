@@ -439,6 +439,10 @@ th{background:rgba(240,181,58,.16);color:#C4B5FD;text-align:right;padding:12px 1
 td{padding:11px 14px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top;line-height:1.45}
 tr:nth-child(even) td{background:rgba(127,127,127,.07)}
 </style>
+<style>
+main{padding-top:84px!important}
+.fc h3,.fc .co{scroll-margin-top:96px}
+</style>
 </head>
 <body>
 <div class="bgimg" aria-hidden="true"></div>
@@ -918,7 +922,7 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
   <p class="rn">65 זה רק ב־Max. ברירת המחדל Medium נותנת 59. מחיר הטוקן לא ירד, המודל פשוט חושב פחות. ב־Claude Code: claude update לגרסה 2.1.354+, אחר כך /model. Sonnet 5.6 הוא ברירת המחדל בחינם. לערימות קבצים Opus 5.5 עדיין מוביל, 1,789 מול 1,758. מקורות לעקוב: Artificial Analysis ליכולת ומחיר, Arena להעדפות משתמשים, SWE-bench לקוד אמיתי. אין טבלה אחת מוסכמת לכל המשימות, והציונים בין מקורות לא ניתנים להשוואה ישירה.</p>
   <h3>מנוי אחד, הרבה מודלים, או מנוי ישיר?</h3>
   <div class="tw"><table class="cmp"><thead><tr><th>פלטפורמה</th><th>מחיר</th><th>למה</th></tr></thead><tbody>
-  <tr><td>ChatHub</td><td>Pro $14.99 שנתי</td><td>30+ מודלים, עד 6 במקביל</td></tr>
+  <tr><td><span style="color:#8B5CF6;font-weight:800">◈ ChatHub</span></td><td>Pro $14.99 שנתי</td><td>30+ מודלים, עד 6 במקביל</td></tr>
   <tr><td>Abacus ChatLLM</td><td>Basic $10</td><td>הזול לשלושת הגדולים</td></tr>
   <tr><td>Runable / Ninja AI</td><td>$19–20</td><td>מודלים וסוכנים יחד</td></tr>
   <tr><td>Endless</td><td>$23</td><td>צ׳אט, תמונה ווידאו, 50 קרדיטים בשבוע</td></tr>
@@ -1190,7 +1194,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 </style>
 <h2>מה מקבלים במנוי אחד?</h2>
 <div class="wins">${BUNDLES.map(([c,p,what,id])=>`<a class="win bundle" href="#/compare?a=${id}&b=claude" style="text-decoration:none"><small>${esc(c)}</small><b>${esc(p)}</b><small>${esc(what)}</small></a>`).join("")}</div>
-<h2>כמה עולה כל מודל? <button type="button" class="badge" style="font-size:16px;padding:6px 14px;cursor:pointer" onclick="document.getElementById('scoreHelp').showModal()" aria-label="הסבר על הציונים">!</button></h2>
+<h2>כמה עולה כל מודל? <a href="#/rank" style="font-size:15px">להסבר הדירוגים ←</a> <button type="button" class="badge" style="font-size:16px;padding:6px 14px;cursor:pointer" onclick="document.getElementById('scoreHelp').showModal()" aria-label="הסבר על הציונים">!</button></h2>
 <dialog id="scoreHelp" style="background:var(--surf2,#1B1533);color:var(--fg,#fff);border:1px solid #8B5CF6;border-radius:18px;padding:22px;max-width:92vw">
 <h3>מה זה 62?</h3>
 <p>ציון יכולת כללית מתוך מבחנים עצמאיים, Artificial Analysis v5.1. לידו ציון סוכנים מ־Arena, איך המודל עובד במשימות אמיתיות. המחיר הוא עלות ממוצעת למשימה, לא מחיר מנוי.</p>
