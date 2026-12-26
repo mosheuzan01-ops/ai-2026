@@ -1185,7 +1185,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 <p><a href="#/rank">🏆 לסיכום המלא במסך הדירוגים</a></p>
 <button type="button" onclick="document.getElementById('scoreHelp').close()">הבנתי</button></dialog>
 <div class="tw"><table class="cmp"><thead><tr><th>מודל</th><th>ציון</th><th>מחיר</th><th>למי</th></tr></thead><tbody>
-${MODEL_PRICES.map((r,i)=>{const icons=["✳️","◎","✳️","✦","✳️","🎬","🎬","▶️"];return `<tr><td><span class="micon">${icons[i]||"🤖"}</span>${esc(r[0])}${i===0?`<span class="badge">👑 הכי חזק, הכי יקר</span>`:""}</td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:right;font-weight:800">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}
+${MODEL_PRICES.map((r,i)=>{const icons=["✳️","◎","✳️","✦","✳️","🎬","🎬","▶️"];return `<tr><td><span class="micon">${icons[i]||"🤖"}</span>${esc(r[0])}${i===0?`<br><span class="badge" style="margin:6px 0 0">👑 הכי חזק, הכי יקר</span>`:""}</td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:right;font-weight:800">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}
 </tbody></table></div>
 <p class="rn">מקורות: Artificial Analysis, Arena Agent ומחירי API רשמיים, נבדקו 21–25.12.2026. עלות קליפ מוצלח בוידאו היא כ־3 ניסיונות. <a href="#/compare">⚖️ השווה מנוי מול מנוי או מודל מול מודל</a> · <a href="#/rank">🏆 מי הכי טוב במה</a></p>`}
 const PAGES={prices:[pricesHTML,null,"מחירים והשוואת מנויים"],table:[tableHTML,bindTable,"טבלת הכלים"],free:[freeHTML,null,"מי הכי טוב בחינם"],rank:[rankHTML,bindRank,"מי הכי טוב במה"],saved:[savedHTML,null,"השמורים שלי"],quiz:[quizHTML,bindQuiz,"מה מתאים לי"],
