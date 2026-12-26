@@ -447,6 +447,7 @@ tr:nth-child(even) td{background:rgba(127,127,127,.07)}
   <div class="wrap">
     <a class="brand" href="#" id="brandlink"><img src="icon-192.png" alt="לוגו עולם ה־AI" width="32" height="32"><span class="bt">עולם ה־<bdi>AI</bdi></span></a>
     <button class="iconbtn" id="siteshare" type="button" aria-label="שיתוף האתר לחברים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+    <button class="iconbtn" id="bmBtn" type="button" aria-label="תפריט מדורים והגדרות" style="font-size:22px">☰</button>
     <button class="iconbtn" id="themebtn" type="button" aria-label="החלפת מצב כהה ובהיר">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -1266,10 +1267,35 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventL
  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 }
 </style>
-<button id="bmBtn" aria-label="סימניות" style="position:fixed;top:76px;inset-inline-start:12px;z-index:60;width:52px;height:52px;border-radius:50%;background:#2A2350;color:#fff;font-size:24px;border:1px solid rgba(255,255,255,.25)">☰</button>
-<nav id="bmMenu" hidden style="position:fixed;top:136px;inset-inline-start:12px;z-index:60;background:#17102B;color:#fff;border:1px solid #8B5CF6;border-radius:16px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);line-height:2.1">
-<a href="#/rank">🏆 מי הכי טוב</a><br><a href="#/prices">💰 מחירים</a><br><a href="#/compare">⚖️ השוואה</a><br><a href="#/free">🆓 חינם</a><br><a href="#/news">📰 חדשות</a><br><a href="#/glossary">📖 מילון</a><br><a href="#/quiz">🎯 מה מתאים לי</a><br><a href="#/table">📋 טבלת הכלים</a><br><a href="#/saved">⭐ שמורים</a>
+<nav id="bmMenu" hidden style="position:fixed;top:72px;inset-inline-start:12px;z-index:80;background:#17102B;color:#fff;border:1px solid #8B5CF6;border-radius:16px;padding:16px 20px;box-shadow:0 20px 60px rgba(0,0,0,.7);line-height:2.2;font-size:17px;max-height:80vh;overflow:auto">
+<b>מדורים</b><br><a href="#/rank">🏆 מי הכי טוב</a><br><a href="#/prices">💰 מחירים</a><br><a href="#/compare">⚖️ השוואה</a><br><a href="#/free">🆓 חינם</a><br><a href="#/news">📰 חדשות</a><br><a href="#/glossary">📖 מילון</a><br><a href="#/quiz">🎯 מה מתאים לי</a><br><a href="#/table">📋 טבלת הכלים</a><br><a href="#/saved">⭐ שמורים</a>
+<hr><b>הגדרות</b><br>
+<button type="button" data-set="login">👤 התחברות / הרשמה</button><br>
+<button type="button" data-set="terms">📜 תנאי שימוש</button><br>
+<button type="button" data-set="privacy">🔒 פרטיות ונתונים</button><br>
+<button type="button" data-set="cookies">🍪 קוקייס</button><br>
+<button type="button" data-set="about">ℹ️ אודות ומקורות</button><br>
+<button type="button" data-set="access">♿ נגישות</button>
 </nav>
-<script>document.getElementById("bmBtn").onclick=function(){var m=document.getElementById("bmMenu");m.hidden=!m.hidden};document.getElementById("bmMenu").onclick=function(){this.hidden=true};</script>
+<dialog id="setDlg" style="max-width:min(92vw,560px);border-radius:16px;border:2px solid #8B5CF6;padding:22px;line-height:1.8;background:#17102B;color:#fff"><div id="setBody"></div><button id="setClose">סגור</button></dialog>
+<script>
+(function(){
+var texts={
+login:"<h3>התחברות / הרשמה</h3><p>כרגע אין צורך בחשבון: האתר חופשי, והשמורים נשמרים במכשיר שלך בלבד. בעתיד, אם יתווסף שרת, תהיה הרשמה לסנכרון בין מכשירים.</p>",
+terms:"<h3>תנאי שימוש</h3><p>המידע באתר ללימוד והשוואה בלבד, אינו ייעוץ מקצועי, משפטי או פיננסי. מחירים ודירוגים משתנים, בדקו באתר הרשמי לפני רכישה. אין אחריות לנזק משימוש במידע. שמות וסימני החברות שייכים לבעליהם.</p>",
+privacy:"<h3>פרטיות ונתונים</h3><p>האתר לא אוסף פרטים אישיים ולא שולח אותם לשרת. העדפות ושמורים נשמרים מקומית במכשיר. קישורים חיצוניים כפופים למדיניות האתרים שלהם.</p>",
+cookies:"<h3>קוקייס</h3><p>אין קוקייס למעקב או פרסום. נשמרים רק נתונים מקומיים לתפקוד: מצב בהיר/כהה, שמורים ומטמון לעבודה מהירה.</p>",
+about:"<h3>אודות ומקורות</h3><p>עולם ה־AI ב־2027, מדריך עברי עצמאי. דירוגים: Artificial Analysis, Arena, Vals. מחירים מאתרים רשמיים, עם תאריך בדיקה ליד הנתון.</p>",
+access:"<h3>נגישות</h3><p>האתר תומך במקלדת, מצב בהיר וכהה, והפחתת תנועה. מצאתם בעיית נגישות? נשמח לדעת ולתקן.</p>"};
+var m=document.getElementById("bmMenu"),d=document.getElementById("setDlg");
+document.getElementById("bmBtn").onclick=function(){m.hidden=!m.hidden};
+m.addEventListener("click",function(e){
+ var b=e.target.closest("[data-set]");
+ if(b){document.getElementById("setBody").innerHTML=texts[b.dataset.set];m.hidden=true;if(d.showModal)d.showModal();else d.setAttribute("open","");}
+ else if(e.target.closest("a"))m.hidden=true;
+});
+document.getElementById("setClose").onclick=function(){d.close()};
+})();
+</script>
 </body>
 </html>
