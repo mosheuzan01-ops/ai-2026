@@ -443,7 +443,7 @@ tr:nth-child(even) td{background:rgba(127,127,127,.07)}
 main{padding-top:84px!important}
 .fc h3,.fc .co{scroll-margin-top:96px}
 </style>
-</head>
+<style>.hero p{color:#E9E4FF!important;opacity:1!important}.hero .eyebrow{color:#C4B5FD!important}</style></head>
 <body>
 <div class="bgimg" aria-hidden="true"></div>
 
@@ -1046,7 +1046,7 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
         var pct=document.createElement("span");pct.textContent="%";pct.style.cssText="font-size:20px;font-weight:800";wrap.appendChild(pct);
         sliders.appendChild(wrap);
       });
-      var total=weights.reduce(function(a,b){return a+b},0)||1;
+      var total=weights.reduce(function(a,b){return a+b},0)||1;var warn=document.getElementById("pctWarn");if(!warn){warn=document.createElement("p");warn.id="pctWarn";sliders.appendChild(warn)}warn.textContent=total!==100?"שים לב: הסכום עכשיו "+total+"%, הציון מחושב לפי היחס ביניהם":"הסכום 100%, מצוין";warn.style.cssText="font-weight:700;color:"+(total!==100?"#FBBF24":"#34D399");
       var scored=norm.map(function(m,i){
         return {name:m[0],raw:models[i],cats:[m[1],m[2],m[3]],
           score:(m[1]*weights[0]+m[2]*weights[1]+m[3]*weights[2])/total};
@@ -1292,7 +1292,7 @@ cookies:"<h3>קוקייס</h3><p>אין קוקייס למעקב או פרסום.
 about:"<h3>אודות ומקורות</h3><p>עולם ה־AI ב־2027, מדריך עברי עצמאי. דירוגים: Artificial Analysis, Arena, Vals. מחירים מאתרים רשמיים, עם תאריך בדיקה ליד הנתון.</p>",
 access:"<h3>נגישות</h3><p>האתר תומך במקלדת, מצב בהיר וכהה, והפחתת תנועה. מצאתם בעיית נגישות? נשמח לדעת ולתקן.</p>"};
 var m=document.getElementById("bmMenu"),d=document.getElementById("setDlg");
-document.getElementById("bmBtn").onclick=function(){m.hidden=!m.hidden};
+document.getElementById("bmBtn").onclick=function(){m.hidden=!m.hidden};document.addEventListener("click",function(e){if(e.target.closest("a[href^=\"#/\"]"))m.hidden=true});
 m.addEventListener("click",function(e){
  var b=e.target.closest("[data-set]");
  if(b){document.getElementById("setBody").innerHTML=texts[b.dataset.set];m.hidden=true;if(d.showModal)d.showModal();else d.setAttribute("open","");}
