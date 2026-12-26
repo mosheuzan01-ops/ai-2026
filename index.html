@@ -794,7 +794,7 @@ function rankHTML(){
   .win b{display:block;font-size:17px;margin:6px 0 2px}.win small{opacity:.75}
   .win .medal{font-size:22px}
   </style>
-  <nav class="hubnav" aria-label="מדורי הדירוג"><button type="button" data-scroll="wins">🏆 מנצחים לפי משימה</button><button type="button" data-scroll="rankLab">🧪 מעבדת דירוג</button><a href="#/prices">💰 מחירים</a><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a></nav>
+  <nav class="hubnav" aria-label="מדורי הדירוג"><button type="button" data-scroll="wins">🏆 מנצחים לפי משימה</button><button type="button" data-scroll="rankLab">🧪 מעבדת דירוג</button><a href="#/prices">💰 מחירים</a><a href="#/compare">⚖️ השוואה</a><a href="#/free">🆓 חינם</a><a href="#/news">📰 חדשות</a><a href="#/glossary">📖 מילון</a><a href="#/quiz">🎯 מה מתאים לי</a></nav>
   <section id="wins" aria-labelledby="winsh"><h2 id="winsh">מי הכי טוב במה?</h2>
   <div class="wins">${QUICK.map(([task,who,short,id])=>`<button type="button" class="win" data-r="${id}"><span class="medal">🏆</span><small>${esc(task)}</small><b><bdi>${esc(who)}</bdi></b><small>${bidi(short)}</small></button>`).join("")}
   <button type="button" class="win" data-scroll="prices"><span class="medal">💰</span><small>הכי משתלם בתשלום</small><b>Abacus / ChatHub</b><small>מ־$10 לחודש, פירוט במחירים</small></button>
@@ -951,7 +951,7 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
   .ranklab .row{border:1px solid rgba(128,128,128,.3);border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
   .ranklab .score{font-size:32px;font-weight:800}
   .ranklab .cats{opacity:.75;font-size:13px}
-  .ranklab dialog{max-width:min(92vw,560px);border-radius:16px;border:1px solid rgba(128,128,128,.4);padding:20px;line-height:1.7;background:var(--surf2,#fff);color:var(--fg,#111)}
+  .ranklab dialog{max-width:min(92vw,560px);border-radius:16px;border:2px solid #8B5CF6;padding:22px;line-height:1.8;background:#17102B;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.7)} dialog::backdrop{background:rgba(0,0,0,.75)}
   </style>
   <div class="ranklab" id="rankLab">
     <button class="q" id="rankHelpBtn" aria-label="איך חישבנו את הדירוג">?</button>
@@ -963,12 +963,15 @@ function howHTML(){return `<section class="how glass" id="how" aria-labelledby="
     <div id="rankRows" aria-live="polite"></div>
     <p class="rn">נתונים: Artificial Analysis, Arena Agent ו־Vals, נבדקו 21–24 בדצמבר 2026. כיסוי מלא לשבעת המודלים. רמות המאמץ אינן אחידות בין המקורות, לכן זה דירוג תמונה, לא הכרעה מדעית.</p>
     <dialog id="rankHelp">
-      <h4>איך חישבנו?</h4>
-      <p>כל מקור מנורמל בנפרד לציון תקן: 50 הוא הממוצע של שבעת המודלים, וכל 10 נקודות הן סטיית תקן אחת. כך לא ממצעים נקודות Elo עם אחוזים.</p>
-      <p>הציון הכללי הוא ממוצע משוקלל לפי הסליידרים. ברירת המחדל: יכולת 40%, סוכנים 35%, עבודה מקצועית 25%.</p>
-      <p>חסר נתון אינו אפס. מודל עם פחות מ־60% כיסוי לא נכנס לדירוג ראשי. מחיר ומהירות אינם בציון, הם שייכים לתמורה למחיר. פער קטן מטווח הטעות הוא תיקו מעשי.</p>
-      <p>מקורות: Artificial Analysis Intelligence Index v5.1, Arena Agent, Vals Index. עודכן 24.12.2026.</p>
-      <button id="rankHelpClose">סגור</button>
+      <h4>מה עושים כאן, בדיוק?</h4>
+      <p><b>המטרה:</b> לגלות איזה מודל הכי טוב <b>בשבילך</b>, לא רק בממוצע של כולם.</p>
+      <p><b>מה בוחרים:</b> כמה אחוזים מהציון הסופי יבואו מכל תחום. כותבים מספר בכל תיבה, והדירוג מתעדכן מיד.</p>
+      <p><b>יכולת כללית:</b> כמה המודל חכם במבחנים עצמאיים, Artificial Analysis. מתאים למי שרוצה את החכם ביותר.</p>
+      <p><b>סוכנים:</b> איך המודל עובד במשימות אמיתיות עם כלים, Arena Agent. מתאים למי שנותן ל־AI לעשות עבודה שלמה.</p>
+      <p><b>עבודה מקצועית:</b> ביצועים בעבודת מומחים, Vals. מתאים לעבודה רצינית במסמכים, קוד וניתוח.</p>
+      <p><b>דוגמה:</b> אם סוכנים הכי חשוב לך, כתוב שם 60, יכולת 25, מקצועי 15. המודל שיוביל הוא המתאים לך.</p>
+      <p>50 הוא ממוצע שבעת המודלים. מחיר ומהירות לא בציון, הם במסך המחירים. מקורות נבדקו 21–24.12.2026.</p>
+      <button id="rankHelpClose">הבנתי</button>
     </dialog>
   </div>
 
@@ -1023,9 +1026,9 @@ function bindRank(){const show=id=>{$("#rseg").querySelectorAll("button").forEac
       sliders.innerHTML="";
       cats.forEach(function(cat,i){
         var lab=document.createElement("label");
-        lab.textContent=cat[0]+" · "+weights[i]+"%";
+        lab.textContent=cat[0]+" — כמה אחוזים מהציון? (עכשיו "+weights[i]+"%)";lab.style.cssText="display:block;font-weight:700;margin-top:10px";
         var r=document.createElement("input");
-        r.type="range";r.min=0;r.max=80;r.value=weights[i];
+        r.type="number";r.min=0;r.max=100;r.step=5;r.value=weights[i];r.style.cssText="width:90px;font-size:20px;font-weight:800;padding:10px;border-radius:12px;text-align:center;margin:6px 0 16px";
         r.setAttribute("aria-label",cat[0]);
         r.oninput=function(){weights[i]=+r.value;render()};
         sliders.appendChild(lab);sliders.appendChild(r);
@@ -1091,19 +1094,13 @@ function compareHTML(a,b){
   const opts=sel=>{const by={};T.forEach(t=>{(by[t.company||"אחר"]=by[t.company||"אחר"]||[]).push(t)});return Object.keys(by).sort().map(c=>`<optgroup label="${esc(c)}">${by[c].map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("")}</optgroup>`).join("")};
   return `<div class="ph"><p class="eyebrow">זה מול זה</p><h1>השוואה</h1></div>
   <div class="cmp-pick glass"><label><span>כלי א'</span><select id="ca">${opts(a)}</select></label><label><span>כלי ב'</span><select id="cb">${opts(b)}</select></label></div>
-  <div id="ctab"></div><article class="fc glass" style="margin:14px 0"><h2>מה מייחד את גרוק?</h2>
-<ul class="fl">
-<li><span class="k">יתרון קשה</span><span class="v">חיבור חי ל־X ולשיח בזמן אמת</span></li>
-<li><span class="k">הגדלת ראש</span><span class="v">מוסיף 10–20% שסוגרים פער הבנה: סמל, תג מנצח, הדגשה</span></li>
-<li><span class="k">סגנון</span><span class="v">ישירות בלי חנופה</span></li>
-<li><span class="k">מדיה</span><span class="v">תמונה ווידאו באותו מנוי</span></li>
-<li><span class="k">חסרונות</span><span class="v">פחות עומק בקוד מורכב מקלוד, וסיכון ניחוש כוונה</span></li>
-</ul></article>`;
+  <div id="ctab"></div>`;
 }
 function drawCompare(){
   const A=byId[$("#ca").value],B=byId[$("#cb").value];
   const freeTxt=t=>t.free==="yes"?"יש גרסה חינמית":t.free==="partial"?"חלקית בחינם":t.free==="paid"?"רק בתשלום":"לא נבדק";
-  const rows=[["קטגוריה",t=>CN[t.cat]],["חברה",t=>t.company||"—"],["חינם?",freeTxt],["מה זה עושה",t=>t.what],["למי זה מתאים",t=>t.who]];
+  const grokTxt=t=>t.id==="grok"?"חיבור חי ל־X, הגדלת ראש מכוילת, ישירות בלי חנופה, תמונה ווידאו באותו מנוי. חסרונות: פחות עומק בקוד מורכב מקלוד, סיכון ניחוש כוונה":"—";
+  const rows=[["קטגוריה",t=>CN[t.cat]],["חברה",t=>t.company||"—"],["חינם?",freeTxt],["מה זה עושה",t=>t.what],["למי זה מתאים",t=>t.who],["מיוחד",t=>(t.special||[]).join(", ")||"—"],["מה מייחד",grokTxt]];
   $("#ctab").innerHTML=`<div class="cmp glass"><div class="ch2"><a href="#/tool/${A.id}">${tile(A)}<b><bdi>${esc(A.name)}</bdi></b></a><a href="#/tool/${B.id}">${tile(B)}<b><bdi>${esc(B.name)}</bdi></b></a></div>
   ${rows.map(([h,f])=>`<div class="cr"><h3>${h}</h3><div class="cc"><p>${bidi(f(A))}</p><p>${bidi(f(B))}</p></div></div>`).join("")}</div>`;
   history.replaceState(null,"",`#/compare?a=${A.id}&b=${B.id}`);
