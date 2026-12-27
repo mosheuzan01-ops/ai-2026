@@ -128,11 +128,13 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.1;letter-spacing
 .ver-badge{position:static;display:block;width:max-content;margin:18px auto 8px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
 [data-theme="dark"] .ver-badge{background:#17102B;color:#C4B5FD;border:1px solid #8B5CF6}
 [data-theme="light"] .ver-badge{background:#FFFFFF;color:#3D348B;border:1px solid var(--line)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--line,#333);border-radius:16px;margin:14px 0}
 #agentsCompare .tw{position:relative}
 #agentsCompare table{min-width:560px;border-collapse:separate;border-spacing:0}
 #agentsCompare th,#agentsCompare td{border:1px solid var(--line);min-width:112px}
-#agentsCompare th:first-child,#agentsCompare td:first-child{position:sticky;inset-inline-start:0;z-index:2;background:var(--surf2);min-width:92px;font-weight:800;box-shadow:-6px 0 10px -6px rgba(0,0,0,.18)}
+#agentsCompare th:first-child,#agentsCompare td:first-child{position:sticky;inset-inline-start:0;z-index:2;background:#fff;min-width:92px;font-weight:800;box-shadow:-6px 0 10px -6px rgba(0,0,0,.18)}
 #agentsCompare thead th:first-child{z-index:3}
+[data-theme="dark"] #agentsCompare th:first-child,[data-theme="dark"] #agentsCompare td:first-child{background:#22254C}
 #agentsCompare .ag-h{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 [data-theme="dark"] .pct-warn{color:#FBBF24;font-weight:700}[data-theme="light"] .pct-warn{color:#9A5B00;font-weight:700}
 [data-theme="dark"] .pct-ok{color:#34D399;font-weight:700}[data-theme="light"] .pct-ok{color:#0F766E;font-weight:700}
