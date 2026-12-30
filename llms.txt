@@ -32,9 +32,9 @@
 
 ## קוד
 
-- [Claude Code](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude-code): קלוד למתכנתים, בתוך הפרויקט · Anthropic
-- [Cursor / Grok Build](https://mosheuzan01-ops.github.io/ai-2026/#/tool/cursor): עורך קוד עם AI בפנים
-- [Lovable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lovable): כותבים משפט, מקבלים אתר
+- [Claude Code](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude-code): קלוד למתכנתים, בתוך הפרויקט · Anthropic · בתשלום
+- [Cursor / Grok Build](https://mosheuzan01-ops.github.io/ai-2026/#/tool/cursor): עורך קוד עם AI בפנים · חלקית בחינם
+- [Lovable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lovable): כותבים משפט, מקבלים אתר · חלקית בחינם
 - [Google Antigravity](https://mosheuzan01-ops.github.io/ai-2026/#/tool/antigravity): סביבת קוד של גוגל עם צוות סוכנים · Google · חלקית בחינם
 - [GitHub](https://mosheuzan01-ops.github.io/ai-2026/#/tool/github): המקום שבו הקוד גר, עם Copilot · Microsoft · חלקית בחינם
 - [OpenAI Codex](https://mosheuzan01-ops.github.io/ai-2026/#/tool/codex): סוכן קוד בענן · OpenAI · יש מסלול חינמי
