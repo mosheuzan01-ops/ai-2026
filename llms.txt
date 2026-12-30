@@ -21,9 +21,9 @@
 - [ChatGPT](https://mosheuzan01-ops.github.io/ai-2026/#/tool/chatgpt): הכי מוכר, הכי הרבה כלים · OpenAI · יש מסלול חינמי
 - [Gemini](https://mosheuzan01-ops.github.io/ai-2026/#/tool/gemini): ה־AI שחי בתוך גוגל · Google
 - [Grok](https://mosheuzan01-ops.github.io/ai-2026/#/tool/grok): זמן אמת מ־X, סגנון ישיר · xAI · חלקית בחינם
-- [Copilot](https://mosheuzan01-ops.github.io/ai-2026/#/tool/copilot): עוזר בתוך Word, Excel ו־Teams · Microsoft
+- [Copilot](https://mosheuzan01-ops.github.io/ai-2026/#/tool/copilot): עוזר בתוך Word, Excel ו־Teams · Microsoft · יש מסלול חינמי
 - [Meta AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/meta-ai): העוזר של Meta: וואטסאפ, אינסטגרם ואפליקציה · Meta · יש מסלול חינמי
-- [Kimi](https://mosheuzan01-ops.github.io/ai-2026/#/tool/kimi): הפתוח החזק ביותר לקוד וסוכנים · Moonshot AI · בתשלום
+- [Kimi](https://mosheuzan01-ops.github.io/ai-2026/#/tool/kimi): הפתוח החזק ביותר לקוד וסוכנים · Moonshot AI · חלקית בחינם
 - [MiniMax](https://mosheuzan01-ops.github.io/ai-2026/#/tool/minimax): זול, חזק בממשקים וסוכנים · MiniMax · יש מסלול חינמי
 - [Qwen](https://mosheuzan01-ops.github.io/ai-2026/#/tool/qwen): משפחת המודלים של Alibaba · Alibaba · יש מסלול חינמי
 - [GLM](https://mosheuzan01-ops.github.io/ai-2026/#/tool/glm): סיני מאוזן לקוד וסוכנים · Z.ai · יש מסלול חינמי
