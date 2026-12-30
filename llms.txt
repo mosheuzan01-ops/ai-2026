@@ -1,0 +1,140 @@
+# עולם ה־AI ב־2027
+
+> מדריך עצמאי בעברית לכלי AI: 91 כלים לפי תחום, עם הסברים פשוטים, השוואה, דירוג, מחירים ומה חינם. מאת משה אוזן.
+
+האתר הוא עמוד אחד, וכל כתובת אחרי הסימן # היא מסך בתוכו. מחירים, מכסות וזמינות משתנים מהר, ולכן ליד נתונים רבים מופיעים תאריך ומקור. לפני החלטה או ציטוט כדאי לבדוק במקור הרשמי. דירוגים שמסומנים "הדעה שלנו" הם דעה, לא מבחן. עודכן: 30.12.2026.
+
+## עמודים
+
+- [דף הבית](https://mosheuzan01-ops.github.io/ai-2026/): החברות הגדולות וכל הכלים
+- [מי הכי טוב במה](https://mosheuzan01-ops.github.io/ai-2026/#/rank): דירוג לפי משימה, עם מקור ותאריך
+- [מחירים](https://mosheuzan01-ops.github.io/ai-2026/#/prices): מנויים ועלות למשימה
+- [מה חינם](https://mosheuzan01-ops.github.io/ai-2026/#/free): מכסות ומסלולים חינמיים
+- [השוואה](https://mosheuzan01-ops.github.io/ai-2026/#/compare): שני כלים זה מול זה
+- [טבלת הכלים](https://mosheuzan01-ops.github.io/ai-2026/#/table): כל הכלים בטבלה
+- [חדשות](https://mosheuzan01-ops.github.io/ai-2026/#/news): עדכונים עם תאריך
+- [מילון](https://mosheuzan01-ops.github.io/ai-2026/#/glossary): מושגים בעברית פשוטה
+
+## צ׳אט
+
+- [Claude](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude): כתיבה, ניתוח ומסמכים ארוכים · Anthropic · יש מסלול חינמי
+- [ChatGPT](https://mosheuzan01-ops.github.io/ai-2026/#/tool/chatgpt): הכי מוכר, הכי הרבה כלים · OpenAI · יש מסלול חינמי
+- [Gemini](https://mosheuzan01-ops.github.io/ai-2026/#/tool/gemini): ה־AI שחי בתוך גוגל · Google
+- [Grok](https://mosheuzan01-ops.github.io/ai-2026/#/tool/grok): זמן אמת מ־X, סגנון ישיר · xAI · חלקית בחינם
+- [Copilot](https://mosheuzan01-ops.github.io/ai-2026/#/tool/copilot): עוזר בתוך Word, Excel ו־Teams · Microsoft
+- [Meta AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/meta-ai): העוזר של Meta: וואטסאפ, אינסטגרם ואפליקציה · Meta · יש מסלול חינמי
+- [Kimi](https://mosheuzan01-ops.github.io/ai-2026/#/tool/kimi): הפתוח החזק ביותר לקוד וסוכנים · Moonshot AI · בתשלום
+- [MiniMax](https://mosheuzan01-ops.github.io/ai-2026/#/tool/minimax): זול, חזק בממשקים וסוכנים · MiniMax · יש מסלול חינמי
+- [Qwen](https://mosheuzan01-ops.github.io/ai-2026/#/tool/qwen): משפחת המודלים של Alibaba · Alibaba · יש מסלול חינמי
+- [GLM](https://mosheuzan01-ops.github.io/ai-2026/#/tool/glm): סיני מאוזן לקוד וסוכנים · Z.ai · יש מסלול חינמי
+- [MiMo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/mimo): מהמשתלמים בשוק · Xiaomi · יש מסלול חינמי
+- [Tencent Hy4](https://mosheuzan01-ops.github.io/ai-2026/#/tool/hy4): פתוח, הקשר מיליון, שולט במחשב · Tencent · יש מסלול חינמי
+
+## קוד
+
+- [Claude Code](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude-code): קלוד למתכנתים, בתוך הפרויקט · Anthropic
+- [Cursor / Grok Build](https://mosheuzan01-ops.github.io/ai-2026/#/tool/cursor): עורך קוד עם AI בפנים
+- [Lovable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lovable): כותבים משפט, מקבלים אתר
+- [Google Antigravity](https://mosheuzan01-ops.github.io/ai-2026/#/tool/antigravity): סביבת קוד של גוגל עם צוות סוכנים · Google · חלקית בחינם
+- [GitHub](https://mosheuzan01-ops.github.io/ai-2026/#/tool/github): המקום שבו הקוד גר, עם Copilot · Microsoft · חלקית בחינם
+- [OpenAI Codex](https://mosheuzan01-ops.github.io/ai-2026/#/tool/codex): סוכן קוד בענן · OpenAI · יש מסלול חינמי
+- [Spline](https://mosheuzan01-ops.github.io/ai-2026/#/tool/spline): תלת־ממד באתר בלי קוד · Spline · יש מסלול חינמי
+- [GSAP](https://mosheuzan01-ops.github.io/ai-2026/#/tool/gsap): מנוע התנועה המקצועי · GSAP · יש מסלול חינמי
+- [Three.js](https://mosheuzan01-ops.github.io/ai-2026/#/tool/threejs): תלת־ממד בדפדפן, שליטה מלאה · Three.js · יש מסלול חינמי
+
+## סוכן
+
+- [Claude Duet](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude-duet): סוכן עבודה שבודק מייל ויומן לבד · Anthropic · בתשלום
+- [Dots](https://mosheuzan01-ops.github.io/ai-2026/#/tool/dots): הסוכן של ChatGPT שתמיד דלוק · OpenAI · בתשלום
+- [Skydive](https://mosheuzan01-ops.github.io/ai-2026/#/tool/skydive): ChatGPT ששולט במק וב־Windows שלך בקול, בזמן אמת · OpenAI · בתשלום
+- [Gemini Tasks](https://mosheuzan01-ops.github.io/ai-2026/#/tool/gemini-spark): הסוכן של גוגל, עובד ברקע, וחינמי · Google · יש מסלול חינמי
+- [Muse](https://mosheuzan01-ops.github.io/ai-2026/#/tool/muse): הסוכן של Meta למשימות יומיומיות · Meta · יש מסלול חינמי
+- [Instinct](https://mosheuzan01-ops.github.io/ai-2026/#/tool/instinct): סוכן שמדברים איתו בהודעות
+
+## מחקר
+
+- [Gemini Notebook](https://mosheuzan01-ops.github.io/ai-2026/#/tool/notebooklm): מחקר רק מהמסמכים שלך · Google
+- [Perplexity](https://mosheuzan01-ops.github.io/ai-2026/#/tool/perplexity): תשובה עם מקורות לבדיקה
+- [DeepSeek](https://mosheuzan01-ops.github.io/ai-2026/#/tool/deepseek): חזק במתמטיקה וקוד, וזול
+- [Mistral](https://mosheuzan01-ops.github.io/ai-2026/#/tool/mistral): אירופאי, עם דגש על פרטיות
+- [Elicit](https://mosheuzan01-ops.github.io/ai-2026/#/tool/elicit): המחקר האקדמי המאומת ביותר · Elicit · יש מסלול חינמי
+- [Consensus](https://mosheuzan01-ops.github.io/ai-2026/#/tool/consensus): תשובות מבוססות מחקרים · Consensus · יש מסלול חינמי
+- [Semantic Scholar](https://mosheuzan01-ops.github.io/ai-2026/#/tool/semantic-scholar): מאמרים אקדמיים, חינם לגמרי · Allen Institute · יש מסלול חינמי
+
+## הקטנים הגדולים
+
+- [Hark](https://mosheuzan01-ops.github.io/ai-2026/#/tool/hark): סוכן שלוחץ באתרים כמוך
+- [Fo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/fo): סוכן צעיר ומהיר בהודעות
+- [Poke](https://mosheuzan01-ops.github.io/ai-2026/#/tool/poke): תזכורות וסידורים בהודעה · יש מסלול חינמי
+- [Manus Cue](https://mosheuzan01-ops.github.io/ai-2026/#/tool/manus-cue): עובד שעות לבד ומחזיר עבודה גמורה
+- [OpenClaw](https://mosheuzan01-ops.github.io/ai-2026/#/tool/openclaw): סוכן קוד פתוח על המחשב שלך
+
+## וידאו ומוזיקה
+
+- [Google Flow](https://mosheuzan01-ops.github.io/ai-2026/#/tool/flow): סטודיו הסרטים של גוגל עם Gemini Omni · Google · חלקית בחינם
+- [Kling AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/kling): וידאו קולנועי ושליטה במצלמה · Kuaishou · חלקית בחינם
+- [PixVerse](https://mosheuzan01-ops.github.io/ai-2026/#/tool/pixverse): וידאו מהיר עם סאונד ומאות אפקטים · PixVerse · חלקית בחינם
+- [CapCut](https://mosheuzan01-ops.github.io/ai-2026/#/tool/capcut): עריכת וידאו לטלפון עם הרבה AI · ByteDance · חלקית בחינם
+- [Adobe Premiere](https://mosheuzan01-ops.github.io/ai-2026/#/tool/premiere): עורך מקצועי לאייפון, בחינם · Adobe · יש מסלול חינמי
+- [Adobe Firefly](https://mosheuzan01-ops.github.io/ai-2026/#/tool/firefly): תמונות, וידאו וקול עם מודלים של Adobe ושל אחרים · Adobe · חלקית בחינם
+- [OpenClips](https://mosheuzan01-ops.github.io/ai-2026/#/tool/openclips): הרבה מודלי וידאו ופרסומת מקישור למוצר · Coinis
+- [VIBE](https://mosheuzan01-ops.github.io/ai-2026/#/tool/vibe): הרבה מודלי וידאו באפליקציה אחת · VIBE
+- [LumeFlow AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lumeflow): וידאו ותמונות עם הרבה מודלים ותבניות · LumeFlow
+- [Suno](https://mosheuzan01-ops.github.io/ai-2026/#/tool/suno): שיר שלם עם שירה, מתיאור קצר · Suno · יש מסלול חינמי
+- [Runway](https://mosheuzan01-ops.github.io/ai-2026/#/tool/runway): שליטה מקצועית בווידאו · Runway · יש מסלול חינמי
+- [LTX Studio](https://mosheuzan01-ops.github.io/ai-2026/#/tool/ltx): וידאו מתסריט, מישראל · Lightricks · יש מסלול חינמי
+- [Higgsfield](https://mosheuzan01-ops.github.io/ai-2026/#/tool/higgsfield): וידאו קולנועי ושליטת מצלמה · Higgsfield · בתשלום
+- [OpenArt](https://mosheuzan01-ops.github.io/ai-2026/#/tool/openart): הרבה מודלי וידאו בממשק אחד · OpenArt · בתשלום
+- [Luma Dream Machine](https://mosheuzan01-ops.github.io/ai-2026/#/tool/luma): וידאו קולנועי ועריכה · Luma · בתשלום
+- [Vidu](https://mosheuzan01-ops.github.io/ai-2026/#/tool/vidu): עקביות דמויות מרפרנס · Vidu · בתשלום
+- [Pika](https://mosheuzan01-ops.github.io/ai-2026/#/tool/pika): קליפים מהירים ואפקטים · Pika · בתשלום
+- [Hailuo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/hailuo): וידאו של MiniMax · MiniMax · בתשלום
+- [Pollo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/pollo): מבחר מודלים בזול · Pollo · בתשלום
+- [Akool](https://mosheuzan01-ops.github.io/ai-2026/#/tool/akool): וידאו מרובה מודלים לשיווק · Akool · יש מסלול חינמי
+- [Fliki](https://mosheuzan01-ops.github.io/ai-2026/#/tool/fliki): מתסריט לווידאו · Fliki · יש מסלול חינמי
+- [InVideo AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/invideo): מרעיון לסרטון עם סוכן · InVideo · יש מסלול חינמי
+- [Pictory](https://mosheuzan01-ops.github.io/ai-2026/#/tool/pictory): מאמר לווידאו · Pictory · יש מסלול חינמי
+- [Lumen5](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lumen5): טקסט לווידאו פשוט · Lumen5 · יש מסלול חינמי
+
+## תמונות
+
+- [ChatGPT Images](https://mosheuzan01-ops.github.io/ai-2026/#/tool/chatgpt-images): תמונות מדויקות עם טקסט קריא · OpenAI · יש מסלול חינמי
+- [Midjourney](https://mosheuzan01-ops.github.io/ai-2026/#/tool/midjourney): התמונות הכי אמנותיות · Midjourney · בתשלום
+- [Nano Banana](https://mosheuzan01-ops.github.io/ai-2026/#/tool/nano-banana): תמונות מהירות בתוך Gemini · Google · יש מסלול חינמי
+- [Leonardo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/leonardo): תמונות ועיצוב · Leonardo · בתשלום
+- [Magnific](https://mosheuzan01-ops.github.io/ai-2026/#/tool/magnific): לשעבר Freepik, הכול במקום אחד · Magnific · בתשלום
+- [Meshy](https://mosheuzan01-ops.github.io/ai-2026/#/tool/meshy): AI לתלת־ממד, הכלי הכולל · Meshy · יש מסלול חינמי
+- [Tripo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/tripo): תמונה לתלת־ממד, הכי מהיר · Tripo · יש מסלול חינמי
+- [Rodin](https://mosheuzan01-ops.github.io/ai-2026/#/tool/rodin): תלת־ממד פרימיום · Hyper3D · יש מסלול חינמי
+- [Krea](https://mosheuzan01-ops.github.io/ai-2026/#/tool/krea): תמונה ווידאו בזמן אמת · Krea · יש מסלול חינמי
+
+## קול
+
+- [ElevenLabs](https://mosheuzan01-ops.github.io/ai-2026/#/tool/elevenlabs): הקול הכי אנושי · ElevenLabs · יש מסלול חינמי
+- [Udio](https://mosheuzan01-ops.github.io/ai-2026/#/tool/udio): מוזיקה, האלטרנטיבה ל־Suno · Udio · יש מסלול חינמי
+
+## כתיבה
+
+- [Jasper](https://mosheuzan01-ops.github.io/ai-2026/#/tool/jasper): כתיבת שיווק לצוותים · Jasper · בתשלום
+- [Grammarly](https://mosheuzan01-ops.github.io/ai-2026/#/tool/grammarly): עריכת אנגלית בכל מקום · Grammarly · יש מסלול חינמי
+- [Sudowrite](https://mosheuzan01-ops.github.io/ai-2026/#/tool/sudowrite): כתיבה בדיונית לסופרים · Sudowrite · בתשלום
+
+## פרודוקטיביות
+
+- [Notion AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/notion-ai): AI בתוך מרחב העבודה · Notion · יש מסלול חינמי
+- [Manus](https://mosheuzan01-ops.github.io/ai-2026/#/tool/manus): סוכן למשימות ארוכות · Manus AI · יש מסלול חינמי
+- [n8n](https://mosheuzan01-ops.github.io/ai-2026/#/tool/n8n): אוטומציות וסוכנים · n8n · יש מסלול חינמי
+
+## הכל במקום אחד
+
+- [Poe](https://mosheuzan01-ops.github.io/ai-2026/#/tool/poe): הרבה מודלים באפליקציה אחת, של Quora · Quora · חלקית בחינם
+- [ChatHub](https://mosheuzan01-ops.github.io/ai-2026/#/tool/chathub): אותה שאלה לכמה מודלים, זה ליד זה · ChatHub · חלקית בחינם
+- [ChatOn AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/chaton): צ'אט עם כלים: מקלדת, סריקה וסיכום · AIBY · חלקית בחינם
+- [Abacus ChatLLM](https://mosheuzan01-ops.github.io/ai-2026/#/tool/abacus): הכול־באחד הזול, מבחר וידאו גדול · Abacus.AI · בתשלום
+- [Monica](https://mosheuzan01-ops.github.io/ai-2026/#/tool/monica): עוזר בתוך הדפדפן · Monica · בתשלום
+- [Magai](https://mosheuzan01-ops.github.io/ai-2026/#/tool/magai): כמה מודלים לצוותים · Magai · יש מסלול חינמי
+- [TypingMind](https://mosheuzan01-ops.github.io/ai-2026/#/tool/typingmind): ממשק משלך למודלים · TypingMind · בתשלום
+- [Runable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/runable): פלטפורמה מרובת מודלים · Runable · יש מסלול חינמי
+- [Genspark](https://mosheuzan01-ops.github.io/ai-2026/#/tool/genspark): סוכנים ומודלים יחד · Genspark · יש מסלול חינמי
+- [Ninja AI](https://mosheuzan01-ops.github.io/ai-2026/#/tool/ninja-ai): מודלים וסוכנים במנוי אחד · Ninja AI · יש מסלול חינמי
+- [Endless](https://mosheuzan01-ops.github.io/ai-2026/#/tool/endless): 21 מודלים מ־10 חברות · Endless · בתשלום
