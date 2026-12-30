@@ -33,8 +33,8 @@
 ## קוד
 
 - [Claude Code](https://mosheuzan01-ops.github.io/ai-2026/#/tool/claude-code): קלוד למתכנתים, בתוך הפרויקט · Anthropic · בתשלום
-- [Cursor / Grok Build](https://mosheuzan01-ops.github.io/ai-2026/#/tool/cursor): עורך קוד עם AI בפנים · חלקית בחינם
-- [Lovable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lovable): כותבים משפט, מקבלים אתר · חלקית בחינם
+- [Cursor / Grok Build](https://mosheuzan01-ops.github.io/ai-2026/#/tool/cursor): עורך קוד עם AI בפנים · xAI · חלקית בחינם
+- [Lovable](https://mosheuzan01-ops.github.io/ai-2026/#/tool/lovable): כותבים משפט, מקבלים אתר · Lovable · חלקית בחינם
 - [Google Antigravity](https://mosheuzan01-ops.github.io/ai-2026/#/tool/antigravity): סביבת קוד של גוגל עם צוות סוכנים · Google · חלקית בחינם
 - [GitHub](https://mosheuzan01-ops.github.io/ai-2026/#/tool/github): המקום שבו הקוד גר, עם Copilot · Microsoft · חלקית בחינם
 - [OpenAI Codex](https://mosheuzan01-ops.github.io/ai-2026/#/tool/codex): סוכן קוד בענן · OpenAI · יש מסלול חינמי
@@ -49,7 +49,7 @@
 - [Skydive](https://mosheuzan01-ops.github.io/ai-2026/#/tool/skydive): ChatGPT ששולט במק וב־Windows שלך בקול, בזמן אמת · OpenAI · בתשלום
 - [Gemini Tasks](https://mosheuzan01-ops.github.io/ai-2026/#/tool/gemini-spark): הסוכן של גוגל, עובד ברקע, וחינמי · Google · יש מסלול חינמי
 - [Muse](https://mosheuzan01-ops.github.io/ai-2026/#/tool/muse): הסוכן של Meta למשימות יומיומיות · Meta · יש מסלול חינמי
-- [Instinct](https://mosheuzan01-ops.github.io/ai-2026/#/tool/instinct): סוכן שמדברים איתו בהודעות · חלקית בחינם
+- [Instinct](https://mosheuzan01-ops.github.io/ai-2026/#/tool/instinct): סוכן שמדברים איתו בהודעות · Spear Street Technology · חלקית בחינם
 
 ## מחקר
 
@@ -63,11 +63,11 @@
 
 ## הקטנים הגדולים
 
-- [Hark](https://mosheuzan01-ops.github.io/ai-2026/#/tool/hark): סוכן שלוחץ באתרים כמוך · חלקית בחינם
+- [Hark](https://mosheuzan01-ops.github.io/ai-2026/#/tool/hark): סוכן שלוחץ באתרים כמוך · Hark · חלקית בחינם
 - [Fo](https://mosheuzan01-ops.github.io/ai-2026/#/tool/fo): סוכן צעיר ומהיר בהודעות · Wajo · חלקית בחינם
-- [Poke](https://mosheuzan01-ops.github.io/ai-2026/#/tool/poke): תזכורות וסידורים בהודעה · יש מסלול חינמי
+- [Poke](https://mosheuzan01-ops.github.io/ai-2026/#/tool/poke): תזכורות וסידורים בהודעה · The Interaction Company (Cognition) · יש מסלול חינמי
 - [Manus Cue](https://mosheuzan01-ops.github.io/ai-2026/#/tool/manus-cue): עובד שעות לבד ומחזיר עבודה גמורה · Manus AI · חלקית בחינם
-- [OpenClaw](https://mosheuzan01-ops.github.io/ai-2026/#/tool/openclaw): סוכן קוד פתוח על המחשב שלך · יש מסלול חינמי
+- [OpenClaw](https://mosheuzan01-ops.github.io/ai-2026/#/tool/openclaw): סוכן קוד פתוח על המחשב שלך · OpenClaw Foundation · יש מסלול חינמי
 
 ## וידאו ומוזיקה
 
