@@ -122,11 +122,23 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.1;letter-spacing
 [data-theme="dark"] .co[data-brand]{--mk:#14152c;--c1:42%;--c2:20%}
 [data-theme="dark"] .co[data-brand="xai"]{--c1:30%;--c2:12%}
 .co[data-brand] .lt{background:var(--brand);color:#fff;box-shadow:none}
-.co[data-brand] .lt svg,.co[data-brand] .lt svg *{fill:#fff}
+.co[data-brand] .lt svg:not(.mc),.co[data-brand] .lt svg:not(.mc) *{fill:#fff}
 [data-theme="dark"] .co[data-brand="xai"] .lt{color:#111}
 .co[data-brand] li a{background:color-mix(in srgb,var(--brand) var(--c2),var(--mk))}
 .co[data-brand] .co-h small,.co[data-brand] li em{color:inherit}
 .co[data-brand] li a::after{width:10px;height:10px;border-left:2.5px solid;border-bottom:2.5px solid}
+/* Google: ארבעת צבעי הסמל. Meta: כחול, תכלת ואפור כהה */
+.co[data-brand="google"],.co[data-brand="meta"]{--row:28%;border-color:transparent;background:linear-gradient(var(--in1),var(--in2)) padding-box,var(--edge) border-box}
+.co[data-brand="google"]{--in1:#fff;--in2:#fff;--edge:linear-gradient(to left,#4285F4 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
+.co[data-brand="meta"]{--row:38%;--in1:#E3EFFD;--in2:#EEF8FF;--edge:linear-gradient(to left,#0064E0 40%,#0082FB 40% 75%,#1C2B33 75%)}
+[data-theme="dark"] .co[data-brand="google"]{--row:40%;--in1:#14152c;--in2:#14152c}
+[data-theme="dark"] .co[data-brand="meta"]{--row:46%;--in1:#0B2F63;--in2:#0E2338;--edge:linear-gradient(to left,#0064E0 40%,#0082FB 40% 75%,#5B7083 75%)}
+.co[data-brand="google"] li,.co[data-brand="google"] li:nth-child(4n+1){--rc:#4285F4}
+.co[data-brand="google"] li:nth-child(4n+2){--rc:#EA4335}.co[data-brand="google"] li:nth-child(4n+3){--rc:#FBBC05}.co[data-brand="google"] li:nth-child(4n){--rc:#34A853}
+.co[data-brand="meta"] li:nth-child(4n+1){--rc:#0064E0}.co[data-brand="meta"] li:nth-child(4n+2){--rc:#0082FB}
+.co[data-brand="meta"] li:nth-child(4n+3){--rc:#0064E0}.co[data-brand="meta"] li:nth-child(4n){--rc:#5B7083}
+.co:is([data-brand="google"],[data-brand="meta"]) li a{background:color-mix(in srgb,var(--rc) var(--row),var(--mk));border-inline-start:5px solid var(--rc)}
+.co:is([data-brand="google"],[data-brand="meta"]) .lt{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .brand-row td:first-child{border-inline-start:3px solid var(--brand)}
 .mcell{display:inline-flex;align-items:center;gap:8px}
 .bhead{display:flex;align-items:center;gap:8px}
@@ -682,7 +694,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="wrap"><div class="ver-badge" id="verBadge">גרסה v49</div></div>
+<div class="wrap"><div class="ver-badge" id="verBadge">גרסה v50</div></div>
 <nav class="tabs" aria-label="ניווט ראשי">
   <div class="in">
     <a href="#top" data-tab="top" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>בית</a>
@@ -732,8 +744,11 @@ const freeTag=t=>t.free==="yes"?`<span class="ft yes">חינם</span>`:t.free===
 const rowHTML=t=>`<a class="row" href="#/tool/${t.id}">${tile(t)}<span class="tx"><b><bdi>${esc(t.name)}</bdi>${isSaved(t.id)?'<i class="star" aria-label="שמור">★</i>':""}</b><span>${bidi(t.line)}</span><span class="tags">${freeTag(t)}${t.alert?'<span class="ft al">שים לב</span>':""}${t.deep?'<span class="ft dg">מדריך מלא</span>':""}</span></span><span class="chev"></span></a>`;
 
 /* companies */
+const MARK={
+google:`<span class="lt logo" aria-hidden="true"><svg class="mc" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>`,
+meta:`<span class="lt logo" aria-hidden="true"><svg class="mc" viewBox="0 0 24 24"><defs><linearGradient id="mtg" x1="0" x2="1"><stop offset="0" stop-color="#0064E0"/><stop offset=".5" stop-color="#0082FB"/><stop offset="1" stop-color="#0064E0"/></linearGradient></defs><path fill="url(#mtg)" d="${LOGO.meta.path}"/></svg></span>`};
 function drawCompanies(){$("#rail").innerHTML=CO.map(c=>`<div class="co glass"${c.brand?` data-brand="${c.brand}" style="--brand:var(--brand-${c.brand})"`:""}>
-  <div class="co-h">${tile(c)}<div><b><bdi>${esc(c.name)}</bdi></b><small>${bidi(c.sub)}</small></div></div>
+  <div class="co-h">${MARK[c.brand]||tile(c)}<div><b><bdi>${esc(c.name)}</bdi></b><small>${bidi(c.sub)}</small></div></div>
   <ul>${c.items.map(([role,name,id])=>`<li>${id&&id.startsWith("#/")?`<a href="${id}"><em>${role}</em><bdi>${esc(name)}</bdi></a>`:id&&byId[id]?`<a href="#/tool/${id}"><em>${role}</em><bdi>${esc(byId[id].name)}</bdi></a>`:`<span class="x"><em>${role}</em><bdi>${esc(name)}</bdi></span>`}</li>`).join("")}</ul></div>`).join("")}
 
 /* tools list */
