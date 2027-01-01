@@ -694,7 +694,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="wrap"><div class="ver-badge" id="verBadge">גרסה v50</div></div>
+<div class="wrap"><div class="ver-badge" id="verBadge">גרסה v51</div></div>
 <nav class="tabs" aria-label="ניווט ראשי">
   <div class="in">
     <a href="#top" data-tab="top" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>בית</a>
@@ -1020,7 +1020,7 @@ function priceHTML(){return `<section class="glass" id="prices" style="padding:1
 <p><b>עד $100 ומעלה:</b> Max ו־Ultra לשימוש כבד, סוכנים ווידאו מקצועי כמו Higgsfield מ־$19.</p></details>
 <details><summary><b>וידאו: מחיר לדקה</b></summary>
 <p>במחוללי וידאו משלמים בקרדיטים: דקה יכולה לעלות מ־30 שניות קרדיטים במודל זול ועד אלפי קרדיטים במודל איכותי. מנוי ישיר מול aggregator נבדק לפי עלות לדקה מוצלחת, לא לפי מחיר חודשי. פירוט מלא במדור הוידאו ובספקטרום המחירים למטה.</p></details>
-<p><a href="#/compare">⚖️ השווה שני כלים זה מול זה</a> · <a href="#/free">🆓 מה חינם</a></p>
+<p><a class="tapl" href="#/compare">⚖️ השווה שני כלים זה מול זה</a> · <a class="tapl" href="#/free">🆓 מה חינם</a></p>
 </section>`}
 function vsHTML(){const H=["Astra","Opus 5.5","Fable 5.2"];
   return `<section class="vs glass" aria-labelledby="vsh"><h2 id="vsh">${bidi(VS.title)}</h2><p class="lead2">${bidi(VS.lead)}</p>
@@ -1417,7 +1417,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 <dialog id="scoreHelp" style="background:var(--surf2,#1B1533);color:var(--fg,#fff);border:1px solid #8B5CF6;border-radius:18px;padding:22px;max-width:92vw">
 <h3>מה זה 62?</h3>
 <p>ציון יכולת כללית מתוך מבחנים עצמאיים, Artificial Analysis v5.1. לידו ציון סוכנים מ־Arena, איך המודל עובד במשימות אמיתיות. המחיר הוא עלות ממוצעת למשימה, לא מחיר מנוי.</p>
-<p><a href="#/rank">🏆 לסיכום המלא במסך הדירוגים</a></p>
+<p><a class="tapl" href="#/rank">🏆 לסיכום המלא במסך הדירוגים</a></p>
 <button type="button" onclick="document.getElementById('scoreHelp').close()">הבנתי</button></dialog>
 <div class="tw"><table class="cmp"><thead><tr><th>מודל</th><th>ציון</th><th>מחיר</th><th>למי</th></tr></thead><tbody>
 ${MODEL_PRICES.map((r,i)=>{const mt=[{logo:"claude"},{logo:"openai"},{logo:"claude"},{logo:"googlegemini"},{logo:"claude"},{logo:"bytedance"},{logo:"kuaishou"},{logo:"meta"}][i]||{word:"AI"};return `<tr><td><span class="mcell">${tile(mt,"sm")}<span><bdi>${esc(r[0])}</bdi>${i===0?`<br><span class="badge" style="margin:6px 0 0">👑 הכי חזק, הכי יקר</span>`:""}</span></span></td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:right;font-weight:800">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}
@@ -1504,6 +1504,13 @@ button.badge{min-width:44px;min-height:44px}
 #bmMenu{line-height:1.5}
 #bmMenu a,#bmMenu button{display:flex;align-items:center;min-height:44px;min-width:100%}
 #bmMenu a+br,#bmMenu button+br{display:none}
+/* v51: שאר אזורי הלחיצה, וחלונות אטומים במרכז המסך */
+.tapl{display:inline-flex;align-items:center;min-height:44px}
+#scoreHelp button{min-width:44px;min-height:44px}
+dialog{margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+#scoreHelp{width:min(92vw,560px)}
+[data-theme="dark"] #scoreHelp{background:#1B1533!important}
 </style>
 <nav id="bmMenu" hidden style="position:fixed;top:72px;inset-inline-start:12px;z-index:80;background:#17102B;color:#fff;border:1px solid #8B5CF6;border-radius:16px;padding:16px 20px;box-shadow:0 20px 60px rgba(0,0,0,.7);line-height:2.2;font-size:17px;max-height:80vh;overflow:auto">
 <b>מדורים</b><br><a href="#/rank">🏆 מי הכי טוב</a><br><a href="#/prices">💰 מחירים</a><br><a href="#/compare">⚖️ השוואה</a><br><a href="#/free">🆓 חינם</a><br><a href="#/news">📰 חדשות</a><br><a href="#/glossary">📖 מילון</a><br><a href="#/quiz">🎯 מה מתאים לי</a><br><a href="#/table">📋 טבלת הכלים</a><br><a href="#/saved">⭐ שמורים</a>
